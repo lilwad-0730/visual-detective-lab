@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>單元1｜案發現場：你的眼睛可靠嗎？（V1.4）</title>
+<title>單元1｜案發現場：你的眼睛可靠嗎？（V1.5）</title>
 <style>
 :root{--bg:#12161f;--panel:#1b2130;--panel2:#232b3e;--ink:#eef1f7;--mute:#9aa6bf;--a:#5ab0ff;--ok:#5fd39a;--warn:#ffd25a;--bad:#ff7a7a;--line:#33405c;--r:14px}
 *{box-sizing:border-box}
@@ -58,7 +58,7 @@ canvas.fig{display:block;width:100%;height:auto;border-radius:12px;border:2px so
 <div class="wrap">
 <header>
   <h1>案發現場：<br>你的眼睛可靠嗎？</h1>
-  <span class="badge">單元 1｜V1.4</span><span class="badge">預估 8 分鐘</span>
+  <span class="badge">單元 1｜V1.5</span><span class="badge">預估 8 分鐘</span>
 </header>
 <ol class="steps" id="steps" aria-label="進度"></ol>
 
@@ -108,16 +108,16 @@ canvas.fig{display:block;width:100%;height:auto;border-radius:12px;border:2px so
   <div class="msg" id="m4"></div>
   <div class="rowb"><button class="primary" id="submitRecheck">完成單元 1</button></div>
   <div id="doneBox" hidden>
-    <div class="fb good"><b>單元 1 完成：觀察紀錄和前測已記錄</b>下一站：第一案「線條的陷阱」。你會設計自己的實驗，查出哪些條件讓大腦更容易被騙。</div>
+    <div class="fb good"><b>單元 1 完成：觀察紀錄和前測已記錄</b>你的觀察已收錄，老師會再看你寫的內容。下一站：第一案「線條的陷阱」。你會設計自己的實驗，查出哪些條件讓大腦更容易被騙。</div>
     <div id="finalSummary" class="small"></div>
   </div>
 </section>
 
 <details class="card sub" style="margin-top:20px">
   <summary>版本資訊、資料說明與重新開始</summary>
-  <p class="small">作答會存在這台裝置的瀏覽器裡，重新整理頁面也會保留。要整個重來（例如換一位同學使用這台裝置），請按下面的按鈕。</p>
+  <p class="small">作答會存在這台裝置的瀏覽器裡。已送出的作答會保留；還沒送出的選擇，重新整理後會清空。要整個重來（例如換一位同學使用這台裝置），請按下面的按鈕。</p>
   <div class="rowb"><button id="resetAll">重新開始（清除這台裝置上的單元 1 紀錄）</button></div>
-  <p class="small">版本紀錄請見網站「迭代紀錄」頁。<br>V1.4（2026-12-10）｜依使用者指示以模擬式學習為主體：三道挑戰改為打開工具＋切換條件、觀察紀錄取代舊紀錄，移除舊用語；作答改存新鍵名。</p>
+  <p class="small">版本紀錄請見網站「迭代紀錄」頁。<br>V1.5（2026-12-10）｜依 D 回歸 T-D10：重新整理後三道挑戰的條件開關維持原狀態；說明哪些作答會保留；完成卡加收錄說明。</p>
 </details>
 </div>
 
@@ -183,7 +183,7 @@ function meaningfulZh(s,n){return meaningful(s,n)&&hanCount(s)>=n;}
 window.U1Text=meaningfulZh;   // 供測試驗算
 
 /* ================= 狀態與保存（D-U1-01） ================= */
-// ch[id]={tool:已打開工具, toggled:已切換條件, picks:取色讀值}；open＝已開到第幾道挑戰（0–2）
+// ch[id]={tool:已打開工具, toggled:已切換條件, on:目前開關狀態（V1.5）, picks:取色讀值}；open＝已開到第幾道挑戰（0–2）
 var S={step:0,max:0,pre:null,ch:{},open:0,recheck:null};
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify({v:4,at:new Date().toISOString(),step:S.step,max:S.max,pre:S.pre,ch:S.ch,open:S.open,recheck:S.recheck}));}catch(_){}}
 function load(){try{var o=JSON.parse(localStorage.getItem(LS_KEY)||'null');if(!o||o.v!==4)return;
@@ -310,11 +310,14 @@ CH.forEach(function(ch,idx){
   }
   function toolDone(){var r=ensure();if(!r.tool){r.tool=true;save();}ro.hidden=false;
     if(ch.id!=='gray')ro.textContent='量到的結果：'+ch.evidence;feedback();hb.refresh();updNext();}
+  // V1.5（D-U14-01）：分開保存「切換過」(toggled) 與「目前開關狀態」(on)，每次切換都更新 on
+  function setTog(on){if(ch.id==='len')st.apart=on;else st.noBg=on;
+    tg.textContent=on?ch.tog[1]:ch.tog[0];tg.setAttribute('aria-pressed',on?'true':'false');}
   tg.onclick=function(){
-    var on=ch.id==='len'?(st.apart=!st.apart):(st.noBg=!st.noBg);
-    DRAW[ch.id](ctx,st);tg.textContent=on?ch.tog[1]:ch.tog[0];tg.setAttribute('aria-pressed',on?'true':'false');
-    var r=ensure();if(!r.toggled){r.toggled=true;save();}updNext();
+    var on=!(ch.id==='len'?st.apart:st.noBg);setTog(on);DRAW[ch.id](ctx,st);
+    var r=ensure();r.toggled=true;r.on=on;save();updNext();
   };
+  if(rec&&rec.on===true){setTog(true);DRAW[ch.id](ctx,st);}   // 重整時依目前值重畫；舊 v:4 資料沒有 on → 維持初始圖形
   if(ch.id==='gray'){
     var tb=card.querySelector('.toolBtn'),opened=false;
     var base=document.createElement('canvas'),bctx=setup(base);   // 未加紅圈的底圖，只用來讀色值
