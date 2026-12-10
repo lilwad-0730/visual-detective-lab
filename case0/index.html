@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>單元1｜案發現場：你的眼睛可靠嗎？（V1.5）</title>
+<style>
+:root{--bg:#12161f;--panel:#1b2130;--panel2:#232b3e;--ink:#eef1f7;--mute:#9aa6bf;--a:#5ab0ff;--ok:#5fd39a;--warn:#ffd25a;--bad:#ff7a7a;--line:#33405c;--r:14px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;line-height:1.65;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:14px 14px 60px}
+header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin:6px 0 10px}
+h1{font-size:clamp(1.9rem,5.2vw,3.2rem);line-height:1.15;margin:0;width:100%} h2{font-size:1.2rem;margin:.2em 0 .5em} h3{font-size:1.02rem;margin:1em 0 .3em;color:var(--warn)}
+.badge{font-size:.78rem;padding:2px 9px;border-radius:99px;background:var(--panel2);color:var(--mute);border:1px solid var(--line)}
+.badge.test{background:#4a3a10;color:var(--warn);border-color:#8a6d1a}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px;padding:0;list-style:none}
+.steps li{flex:1 1 90px;padding:6px 8px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:.84rem;color:var(--mute);text-align:center}
+.steps li.cur{border-color:var(--a);color:var(--ink);background:#18304d}.steps li.done{color:var(--ok)}.steps li.lock{opacity:.5}
+.steps li button{all:unset;display:block;width:100%;cursor:pointer;min-height:30px}.steps li button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+canvas.fig:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+table td,table th{padding:6px 6px;border-bottom:1px solid var(--line)} .diff{color:var(--warn);font-weight:700}
+.hintfig{background:#f6f4ee;border-radius:8px;margin-top:6px;display:block;max-width:320px}
+.card p,.card li{max-width:60ch}
+.card{background:var(--panel);border:0;border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
+.card.sub{background:var(--panel2)}
+[hidden]{display:none!important}
+.q{display:block;margin:.8em 0 .3em;font-weight:600}
+.hint{color:#c3cbdc;font-size:1rem;margin:.15em 0}
+textarea{width:100%;background:#0f1320;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;min-height:64px;resize:vertical}
+.opts{display:flex;flex-direction:column;gap:8px}.opts.row{flex-direction:row;flex-wrap:wrap}
+.opt{display:flex;gap:10px;align-items:flex-start;background:#0f1320;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;margin:0;font-weight:400}
+.opts.row .opt{flex:1 1 120px}.opts.conf{flex-wrap:nowrap}.opts.conf .opt{flex:1 1 0;min-width:0;max-width:80px;justify-content:center;padding:10px 6px}
+.opt input{margin-top:6px;width:18px;height:18px;flex:none}
+.opt:has(input:checked){border-color:var(--a);background:#14243b}
+.opt:has(input:disabled){cursor:default;opacity:.8}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:11px 20px;min-height:46px;touch-action:manipulation}
+button.primary{background:var(--a);color:#06121f;border-color:var(--a);font-weight:700}
+button:disabled{opacity:.4;cursor:not-allowed} button.small{padding:6px 12px;min-height:38px;font-size:.9rem}
+.rowb{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.msg{margin-top:10px;padding:9px 12px;border-radius:10px;background:#3a2a10;color:var(--warn);border:1px solid #7a5a18;font-size:.93rem}
+.msg:empty{display:none}.msg.err{background:#3a1818;color:var(--bad);border-color:#7a2a2a}.msg.ok{background:#12301f;color:var(--ok);border-color:#216b44}
+.fb{border-left:4px solid var(--warn);padding:6px 12px;margin:10px 0;background:#0f1320;border-radius:0 10px 10px 0}
+.fb b{display:block;color:var(--warn)}.fb.good{border-color:var(--ok)}.fb.good b{color:var(--ok)}.fb.q2{border-color:var(--a)}.fb.q2 b{color:var(--a)}
+canvas.fig{display:block;width:100%;height:auto;border-radius:12px;border:2px solid var(--line);background:#f6f4ee;touch-action:manipulation}
+.readout{font-variant-numeric:tabular-nums;background:#0f1320;border-radius:10px;padding:8px 12px;margin-top:8px}
+.hintbox{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:8px 12px;background:#141a28}
+.hintbox .layer{margin:6px 0;padding:6px 10px;border-radius:8px;background:#0f1320}.hintbox .layer b{color:var(--a)}
+.pq{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.pq:first-of-type{border-top:0;margin-top:0}
+.small{font-size:1rem;color:#c3cbdc} summary{cursor:pointer;color:var(--mute)}
+.pct{display:flex;gap:6px;align-items:center;font-size:.88rem;margin:3px 0}
+.pct i{display:block;height:10px;background:#9aa6bf;border-radius:4px}
+@media (max-width:600px){body{font-size:16px}.card{padding:13px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body><nav id="vdl-nav" aria-label="網站導覽" style="all:initial;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:10px 16px;background:#0b0f1a;border-bottom:2px solid #ffd23f;font:600 16px/1.4 'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif;position:relative;z-index:2147483000"><a href=".././" style="color:#ffd23f;text-decoration:none;font-weight:900;margin-right:auto;padding:6px 0">視知覺偵探實驗室</a><a href=".././" style="color:#f5f6fa;text-decoration:none;padding:6px 10px;border-radius:8px;">首頁</a><a href="../case0/" aria-current="page" style="color:#0e1320;text-decoration:none;padding:6px 10px;border-radius:8px;background:#ffd23f;font-weight:900;">案發現場</a><a href="../case1/" style="color:#f5f6fa;text-decoration:none;padding:6px 10px;border-radius:8px;">第一案 線條</a><a href="../case2/" style="color:#f5f6fa;text-decoration:none;padding:6px 10px;border-radius:8px;">第二案 光影</a><a href="../case3/" style="color:#f5f6fa;text-decoration:none;padding:6px 10px;border-radius:8px;">第三案 距離</a><a href="../log/" style="color:#f5f6fa;text-decoration:none;padding:6px 10px;border-radius:8px;">迭代紀錄</a></nav>
+<div class="wrap">
+<header>
+  <h1>案發現場：<br>你的眼睛可靠嗎？</h1>
+  <span class="badge">單元 1｜V1.5</span><span class="badge">預估 8 分鐘</span>
+</header>
+<ol class="steps" id="steps" aria-label="進度"></ol>
+
+<!-- 0 引言 -->
+<section id="s0" class="card">
+  <h2>委託人的難題</h2>
+  <p>委託人說：「我向來眼見為憑。」可是他拿尺一量，結果和自己看到的不一樣。</p>
+  <p><b>看起來和量起來，會不會不一樣？動手試試看。</b></p>
+  <p class="hint">接下來先做 5 題前測（約 3 分鐘），再進三道目擊挑戰。前測送出後只會顯示「已記錄」，正解要等整堂課的後測做完才一起回看。</p>
+  <div class="rowb"><button class="primary" id="go1">開始前測</button></div>
+</section>
+
+<!-- 1 前測 -->
+<section id="s1" class="card" hidden>
+  <h2>前測（A 卷，5 題）</h2>
+  <p class="hint">選出最合理的答案，再選你有多確定：1 沒把握、2 不太有把握、3 一半把握、4 有把握、5 非常確定。每題都要選信心度。</p>
+  <div id="pretest"></div>
+  <div class="msg" id="m1"></div>
+  <div class="rowb"><button class="primary" id="submitPre">送出前測</button></div>
+</section>
+
+<!-- 2 學習內容 -->
+<section id="s2" class="card" hidden>
+  <h2>偵探守則：分開「看起來」和「量得到」</h2>
+  <ul>
+    <li>眼睛接收光線，視覺系統會用<b>形狀、背景和距離</b>等線索整理看到的東西。</li>
+    <li>所以<b>同一張圖</b>，周圍的線索一變，看起來就可能不一樣。</li>
+    <li>偵探的做法：打開工具看<b>量到的結果</b>（尺量長度、取色器讀色值、比對畫面上的大小），再切換畫面上的條件，看看怎麼變。</li>
+  </ul>
+  <p class="hint">接下來三道挑戰：<b>打開工具</b>看量到的結果，再<b>切換條件</b>，來回比較畫面怎麼變。</p>
+  <div class="rowb"><button class="primary" id="go3">開始三道目擊挑戰</button></div>
+</section>
+
+<!-- 3 挑戰 -->
+<section id="s3" hidden>
+  <div id="challenges"></div>
+</section>
+
+<!-- 4 觀察紀錄 -->
+<section id="s4" class="card" hidden>
+  <h2>觀察紀錄</h2>
+  <div id="record"></div>
+  <label class="q">選一道挑戰，寫一句觀察紀錄。</label>
+  <div class="opts" id="recheckOpts"></div>
+  <label class="q" for="recheckWhy">我用＿＿（工具），看到＿＿（結果）。</label>
+  <textarea id="recheckWhy" maxlength="160" placeholder="我用……看到……"></textarea>
+  <div class="msg" id="m4"></div>
+  <div class="rowb"><button class="primary" id="submitRecheck">完成單元 1</button></div>
+  <div id="doneBox" hidden>
+    <div class="fb good"><b>單元 1 完成：觀察紀錄和前測已記錄</b>你的觀察已收錄，老師會再看你寫的內容。下一站：第一案「線條的陷阱」。你會設計自己的實驗，查出哪些條件讓大腦更容易被騙。</div>
+    <div id="finalSummary" class="small"></div>
+  </div>
+</section>
+
+<details class="card sub" style="margin-top:20px">
+  <summary>版本資訊、資料說明與重新開始</summary>
+  <p class="small">作答會存在這台裝置的瀏覽器裡。已送出的作答會保留；還沒送出的選擇，重新整理後會清空。要整個重來（例如換一位同學使用這台裝置），請按下面的按鈕。</p>
+  <div class="rowb"><button id="resetAll">重新開始（清除這台裝置上的單元 1 紀錄）</button></div>
+  <p class="small">版本紀錄請見網站「迭代紀錄」頁。<br>V1.5（2026-12-10）｜依 D 回歸 T-D10：重新整理後三道挑戰的條件開關維持原狀態；說明哪些作答會保留；完成卡加收錄說明。</p>
+</details>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ================= 常數區：文案與題目（教學設計 B 可替換） ================= */
+var CONF_LABELS=['沒把握','不太有把握','一半把握','有把握','非常確定'];
+// 前測 A 卷：B_教學設計/前後測_題本與診斷回饋_v0.1.md（正解不在作答時顯示）
+var PRETEST=[
+ {id:'P1',stem:'兩條尺條旁邊擺了不同裝飾。小庭看見上面的比較長，量出兩條各 10 公分。哪個說法最合理？',
+  opts:['上面比較長，因為一眼看到的最準。','兩條實際等長，裝飾可能影響長度判斷。','只要知道尺量的結果，兩條看起來就一定一樣。','多找幾個人表決，就能決定哪條實際較長。']},
+ {id:'P2',stem:'小庭想知道箭翼的張開角度會不會影響主線看起來多長。怎麼比較比較公平？',
+  opts:['角度和翼長一起增加。','只調翼長，每次用相同角度。','每次換一條實際長度不同的 A 線，也換角度。','只改角度，翼長、A 線長和測法都相同。']},
+ {id:'P3',stem:'誤差是 B 相對 A 的長度差百分比；正值表示 B 調得較長，負值表示較短。測試資料中，甲平均 −9%，乙平均 +4%。怎麼讀？',
+  opts:['甲的平均偏差離 0 較遠，平均方向是 B 調得較短。','乙的平均偏差較大，因為正數比負數大。','甲的平均偏差離 0 較遠，平均方向是 B 調得較長。','甲、乙各有正負符號，所以偏差一樣大。']},
+ {id:'P4',stem:'兩張卡片在同一張圖上，一張被畫在陰影中，看起來比較淺。取色結果顯示兩張卡片中央的 RGB 色值相同。什麼說法最合理？',
+  opts:['被畫在陰影裡的卡片，檔案色值一定更低。','只要色值相同，兩張看起來必定一樣。','圖中陰影和周圍的明暗，會影響我們怎麼看兩張卡片。','只要有人看到不同，取色器肯定故障。']},
+ {id:'P5',stem:'山徑上兩根同高路標，距離相機不同，方向相同。用同一台固定相機拍一張照片，靠近相機的那根通常會怎樣？',
+  opts:['在照片上較小，因為比較近。','在照片上較大，因為比較近。','在照片上一樣大，因為路標實際同高。','保留兩根路標並等比例放大，兩根的高度比例就會改變。']}
+];
+/* 三層提示（依 B 四單元設計「各活動提示｜單元 1」框架；V1.4 改為模擬式學習用語，待 B 核對）。
+   第 1 層任何時候可開；第 2、3 層要先打開工具才開。 */
+var HINT_L1={
+  len:'兩條線量起來各多長？打開工具看看。',
+  gray:'兩個小灰塊的色值一樣嗎？打開取色器看看。',
+  size:'兩個箱子在畫面上一樣大嗎？打開工具比比看。'
+};
+var HINT_L2={len:'長度找兩端。',gray:'灰色看色塊中央。',size:'照片區分畫面上的大小與物件本身。'};
+var HINT_L3_PROMPT={
+  len:'回到本題，按「把直線移到旁邊」來回切換，比較看起來的長短和量到的結果。',
+  gray:'回到本題，按「拿掉底色再看」來回切換，比較看起來的深淺和取到的色值。',
+  size:'回到本題，按「拿掉鐵軌背景」來回切換，比較看起來的大小和畫面上的尺寸。'
+};
+var HINT_L3='示範（另一張簡圖，和本題無關）：寫下「看起來：左邊的圓比較大」，再寫「量到的結果：兩個圓的直徑都是 2 公分」。接著拿掉周圍的小圓，看看感覺有沒有變。';
+var HINT_L3_FIG='<svg class="hintfig" viewBox="0 0 320 120" role="img" aria-label="示意圖：兩個直徑相同的圓，左邊被小圓圍繞，右邊被大圓圍繞，下方各有一段等長的直徑量尺">'+
+  '<g fill="#d9730d"><circle cx="80" cy="50" r="18"/><circle cx="240" cy="50" r="18"/></g>'+
+  '<g fill="#9aa6bf"><circle cx="80" cy="16" r="6"/><circle cx="80" cy="84" r="6"/><circle cx="46" cy="50" r="6"/><circle cx="114" cy="50" r="6"/>'+
+  '<circle cx="240" cy="8" r="13"/><circle cx="240" cy="92" r="13"/><circle cx="194" cy="50" r="13"/><circle cx="286" cy="50" r="13"/></g>'+
+  '<g stroke="#d33" stroke-width="2"><path d="M62 110H98M62 104V116M98 104V116"/><path d="M222 110H258M222 104V116M258 104V116"/></g></svg>';
+var CH=[
+ {id:'len',title:'挑戰一：兩條線',ask:'看看這張圖：一條直線、一條橫線。打開工具量量看，再切換直線的位置，看看感覺怎麼變。',
+  tool:'把直線轉過來，和橫線並排比',tog:['把直線移到旁邊','把直線放回中間'],evidence:'兩條線在畫面上都是 160 個單位長（從端點量到端點）。',
+  cue:'直線站在橫線中間，橫線被分成兩段。'},
+ {id:'gray',title:'挑戰二：兩塊灰色',ask:'看看這張圖：深色底和淺色底上各有一個灰色小方塊。打開取色器讀色值，再拿掉底色，看看感覺怎麼變。',
+  tool:'用取色器',tog:['拿掉底色再看','把底色放回來'],evidence:'兩個小方塊中央的 RGB 色值相同。',
+  cue:'兩個小方塊周圍的底色不同：一塊在深色底上，一塊在淺色底上。'},
+ {id:'size',title:'挑戰三：鐵軌上的兩個箱子',ask:'看看這張圖：鐵軌上有兩個箱子。打開工具把它們並排比，再拿掉鐵軌背景，看看感覺怎麼變。',
+  tool:'把上面的箱子移到下面的旁邊比',tog:['拿掉鐵軌背景','把鐵軌背景放回來'],evidence:'兩個箱子在畫面上的寬和高完全相同。',
+  cue:'收窄的鐵軌可能讓上方箱子看起來更遠、也顯得更大。並排後能直接比較兩個圖形的寬和高。',
+  src:'<a href="https://doi.org/10.1371/journal.pone.0223583" target="_blank" rel="noopener">Yildiz 等人：龐佐錯覺的透視線索實驗</a>'}
+];
+var LS_KEY='vp_u1_record_v2';   // V1.4 資料結構改變，換新鍵名；不讀舊鍵
+
+/* ================= 工具 ================= */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function msg(id,t,c){var e=$(id);e.innerHTML=t||'';e.className='msg'+(c?' '+c:'');}
+function hanCount(s){var m=String(s).match(/\p{Script=Han}/gu);return m?m.length:0;}
+// 與單元 2 相同：有意義文字（字母／數字達 n 個、至少 3 種不同字）＋至少 n 個漢字（D-U1-03）
+function meaningful(s,n){var m=String(s).match(/[\p{L}\p{N}]/gu)||[];var u={};m.forEach(function(c){u[c]=1;});return m.length>=n&&Object.keys(u).length>=Math.min(3,n);}
+function meaningfulZh(s,n){return meaningful(s,n)&&hanCount(s)>=n;}
+window.U1Text=meaningfulZh;   // 供測試驗算
+
+/* ================= 狀態與保存（D-U1-01） ================= */
+// ch[id]={tool:已打開工具, toggled:已切換條件, on:目前開關狀態（V1.5）, picks:取色讀值}；open＝已開到第幾道挑戰（0–2）
+var S={step:0,max:0,pre:null,ch:{},open:0,recheck:null};
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify({v:4,at:new Date().toISOString(),step:S.step,max:S.max,pre:S.pre,ch:S.ch,open:S.open,recheck:S.recheck}));}catch(_){}}
+function load(){try{var o=JSON.parse(localStorage.getItem(LS_KEY)||'null');if(!o||o.v!==4)return;
+  S.pre=o.pre||null;S.ch=o.ch||{};S.recheck=o.recheck||null;S.open=Math.min(2,o.open||0);
+  S.max=Math.min(4,o.max||0);S.step=Math.min(S.max,o.step||0);
+  if(S.step===1&&S.pre&&S.max===1){S.step=2;S.max=2;}
+}catch(_){}}
+load();
+
+/* ================= 步驟列（已完成的步驟可點回看，D-U1-06） ================= */
+var STEPS=['引言','前測','學習內容','三道挑戰','觀察紀錄'];
+function render(){var ol=$('steps');ol.innerHTML='';STEPS.forEach(function(n,i){var li=document.createElement('li');
+  var reach=i<=S.max&&i!==S.step;
+  li.className=i===S.step?'cur':(i<=S.max?'done':'lock');
+  if(reach){var b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-label','回看：'+n);b.onclick=function(){go(i);};li.appendChild(b);}
+  else{li.textContent=n;if(i===S.step)li.setAttribute('aria-current','step');}
+  ol.appendChild(li);});
+  for(var i=0;i<5;i++)$('s'+i).hidden=(i!==S.step);
+  if(S.step===4)buildRecord();}
+function go(n){S.step=n;if(n>S.max)S.max=n;save();render();window.scrollTo({top:0,behavior:'smooth'});}
+$('go1').onclick=function(){go(S.pre?2:1);};
+
+/* ================= 前測 ================= */
+(function(){var h='';PRETEST.forEach(function(q,i){
+  h+='<div class="pq"><label class="q">'+q.id+'．'+esc(q.stem)+'</label><div class="opts">';
+  q.opts.forEach(function(o,j){h+='<label class="opt"><input type="radio" name="'+q.id+'" value="'+'ABCD'[j]+'"><span>'+'ABCD'[j]+'. '+esc(o)+'</span></label>';});
+  h+='</div><div class="hint" style="margin-top:6px">信心度</div><div class="opts row conf">';
+  for(var c=1;c<=5;c++)h+='<label class="opt" title="'+CONF_LABELS[c-1]+'"><input type="radio" name="'+q.id+'c" value="'+c+'"><span>'+c+'</span></label>';
+  h+='</div></div>';});$('pretest').innerHTML=h;})();
+function lockPretest(){
+  S.pre.forEach(function(a){var x=document.querySelector('input[name="'+a.id+'"][value="'+a.choice+'"]'),c=document.querySelector('input[name="'+a.id+'c"][value="'+a.conf+'"]');if(x)x.checked=true;if(c)c.checked=true;});
+  document.querySelectorAll('#pretest input').forEach(function(x){x.disabled=true;});$('submitPre').disabled=true;
+  msg('m1','已記錄。正解和逐題回饋會在整堂課的後測送出後一起回看。','ok');
+}
+$('submitPre').onclick=function(){
+  if(S.pre)return;
+  var miss=[],ans=[];
+  PRETEST.forEach(function(q){var a=document.querySelector('input[name="'+q.id+'"]:checked'),c=document.querySelector('input[name="'+q.id+'c"]:checked');
+    if(!a)miss.push(q.id+' 答案');if(!c)miss.push(q.id+' 信心度');ans.push({id:q.id,choice:a?a.value:null,conf:c?+c.value:null});});
+  if(miss.length){msg('m1','還沒完成：'+esc(miss.join('、')),'err');return;}
+  S.pre=ans;save();lockPretest();
+  setTimeout(function(){if(S.step===1)go(2);},900);
+};
+if(S.pre)lockPretest();
+$('go3').onclick=function(){go(3);};
+
+/* ================= 三層提示（分題；第 2、3 層打開工具後才開） ================= */
+function hintBox(host,ch,isLocked){var shown=0,box=document.createElement('div');box.className='hintbox';
+  box.innerHTML='<b>卡住了嗎？</b> <span class="small">提示一次開一層。第 2、3 層要先打開工具才會開。</span>';
+  var list=document.createElement('div'),btn=document.createElement('button'),note=document.createElement('div');
+  btn.className='small';note.className='small';
+  function label(){if(shown>=3){btn.textContent='提示已全部開啟';btn.disabled=true;note.textContent='';return;}
+    var need=shown>=1&&!isLocked();btn.disabled=need;btn.textContent='還需要線索（第 '+(shown+1)+' 層）';
+    note.textContent=need?'先打開工具，才會開第 '+(shown+1)+' 層。':'';}
+  btn.onclick=function(){if(shown>=3||(shown>=1&&!isLocked()))return;var d=document.createElement('div');d.className='layer';
+    var body=shown===0?esc(HINT_L1[ch.id]):shown===1?esc(HINT_L2[ch.id]):esc(HINT_L3)+HINT_L3_FIG+'<p>'+esc(HINT_L3_PROMPT[ch.id])+'</p>';
+    d.innerHTML='<b>第 '+(shown+1)+' 層｜'+['想哪一類線索','看哪裡','做一次示範'][shown]+'</b><br>'+body;list.appendChild(d);shown++;label();};
+  box.appendChild(list);box.appendChild(btn);box.appendChild(note);host.appendChild(box);label();
+  return {refresh:label};}
+
+/* ================= 圖形（Canvas，邏輯座標 640×300） ================= */
+var W=640,H=300;
+function setup(cv){var dpr=Math.min(window.devicePixelRatio||1,3);cv.width=W*dpr;cv.height=H*dpr;var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);return c;}
+function ease(t){return 1-Math.pow(1-t,3);}
+function animate(ms,fn,done){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){fn(1);done&&done();return;}
+  // 畫面更新被節流時（背景分頁、省電模式），計時器保證動畫在 ms 後一定收尾，工具結果不會卡住
+  var t0=performance.now(),fin=false;function end(){if(fin)return;fin=true;fn(1);done&&done();}
+  (function f(now){if(fin)return;var t=Math.min(1,(now-t0)/ms);if(t<1){fn(ease(t));requestAnimationFrame(f);}else end();})(t0);
+  setTimeout(end,ms+80);
+}
+var GRAY=128;
+var DRAW={
+  len:function(c,st){ // 倒 T：橫 160、直 160；apart＝直線移到旁邊（不再把橫線分成兩段）
+    c.fillStyle='#f6f4ee';c.fillRect(0,0,W,H);c.strokeStyle='#222';c.lineWidth=4;c.lineCap='butt';
+    var hx=200,hy=170,vx=st.apart?hx+300:hx+80;
+    c.beginPath();c.moveTo(hx,hy);c.lineTo(hx+160,hy);c.moveTo(vx,hy);c.lineTo(vx,hy-160);c.stroke();
+    if(st.t){c.globalAlpha=st.t;c.strokeStyle='#1b6fd1';c.beginPath();c.moveTo(hx,hy+60);c.lineTo(hx+160,hy+60);c.stroke();c.globalAlpha=1;}
+    if(st.done){c.setLineDash([5,5]);c.strokeStyle='#d33';c.lineWidth=2;c.beginPath();c.moveTo(hx,hy-12);c.lineTo(hx,hy+76);c.moveTo(hx+160,hy-12);c.lineTo(hx+160,hy+76);c.stroke();c.setLineDash([]);
+      c.fillStyle='#1b6fd1';c.font='15px sans-serif';c.fillText('藍線＝直線轉過來：兩條都是 160',14,292);}
+  },
+  gray:function(c,st){
+    var bgOn=!st.noBg;
+    c.fillStyle='#f6f4ee';c.fillRect(0,0,W,H);
+    if(bgOn){c.fillStyle='#262626';c.fillRect(40,40,260,220);c.fillStyle='#dcdcdc';c.fillRect(340,40,260,220);}
+    var g='rgb('+GRAY+','+GRAY+','+GRAY+')';c.fillStyle=g;c.fillRect(130,110,80,80);c.fillRect(430,110,80,80);
+    if(st.picks){c.strokeStyle='#d33';c.lineWidth=2;st.picks.forEach(function(p){c.beginPath();c.arc(p[0],p[1],7,0,7);c.stroke();});}
+  },
+  size:function(c,st){
+    c.fillStyle='#f6f4ee';c.fillRect(0,0,W,H);c.strokeStyle='#555';c.lineWidth=3;
+    if(!st.noBg){c.beginPath();c.moveTo(150,290);c.lineTo(300,10);c.moveTo(490,290);c.lineTo(340,10);c.stroke();
+    c.lineWidth=2;for(var y=30;y<290;y+=26){var k=(y-10)/280,x1=300-150*k,x2=340+150*k;c.beginPath();c.moveTo(x1-6,y);c.lineTo(x2+6,y);c.stroke();}}
+    var bw=70,bh=46,t=st.t||0;
+    var tx=285+t*(200-285),ty=60+t*(214-60);
+    c.fillStyle='#d9730d';c.fillRect(285,214,bw,bh);c.fillRect(tx,ty,bw,bh);
+    if(st.done){c.setLineDash([5,5]);c.strokeStyle='#1b6fd1';c.lineWidth=2;c.beginPath();c.moveTo(150,214);c.lineTo(400,214);c.moveTo(150,214+bh);c.lineTo(400,214+bh);c.stroke();c.setLineDash([]);
+      c.fillStyle='#1b6fd1';c.font='15px sans-serif';c.fillText('上緣、下緣對齊',14,226);c.fillText('一樣高、一樣寬',14,250);}
+  }
+};
+
+/* ================= 建立挑戰卡（V1.4：打開工具＋切換條件） ================= */
+var host=$('challenges');
+CH.forEach(function(ch,idx){
+  var card=document.createElement('div');card.className='card';card.id='ch-'+ch.id;card.hidden=idx>S.open;
+  var h='<h2>'+esc(ch.title)+'</h2><p>'+esc(ch.ask)+'</p><canvas class="fig" width="640" height="300" role="img" aria-label="'+esc(ch.title)+'的圖"'+(ch.id==='gray'?' tabindex="0"':'')+'></canvas>'+
+    '<div class="evid"><h3>動手操作</h3><div class="rowb"><button class="primary toolBtn">'+esc(ch.tool)+'</button>'+
+    '<button class="togBtn" aria-pressed="false">'+esc(ch.tog[0])+'</button></div>'+
+    '<div class="readout" hidden aria-live="polite"></div><div class="msg" aria-live="polite"></div><div class="fbArea"></div></div>'+
+    '<div class="hostHint"></div><div class="rowb"><button class="primary nextBtn" hidden>'+(idx<CH.length-1?'下一道挑戰':'看我的觀察紀錄')+'</button></div>';
+  card.innerHTML=h;host.appendChild(card);
+  var cv=card.querySelector('canvas'),ctx=setup(cv),st={};DRAW[ch.id](ctx,st);
+  window.addEventListener('resize',function(){DRAW[ch.id](ctx,st);});
+  var rec=S.ch[ch.id]||null;
+  function ensure(){if(!rec){rec={tool:false,toggled:false};S.ch[ch.id]=rec;}return rec;}
+  var hb=hintBox(card.querySelector('.hostHint'),ch,function(){return !!(rec&&rec.tool);});
+  var m=card.querySelector('.msg'),ro=card.querySelector('.readout'),nextBtn=card.querySelector('.nextBtn'),tg=card.querySelector('.togBtn');
+  function canNext(){return rec&&rec.tool&&rec.toggled;}
+  function updNext(){nextBtn.hidden=!(canNext()&&idx>=S.open&&!(idx===CH.length-1&&S.max>=4));
+    m.className='msg'+(canNext()?' ok':'');
+    m.textContent=!rec?'':(!rec.tool?'再打開工具，看看量到的結果。':(!rec.toggled?'再按「'+ch.tog[0]+'」，看看畫面怎麼變。':'可以來回切換幾次，比較看起來的變化。'));}
+  function feedback(){
+    var html='<div class="fb q2"><b>可能的線索</b>'+esc(ch.cue)+(ch.src?'<br><span class="small">參考：'+ch.src+'</span>':'')+'</div>';
+    card.querySelector('.fbArea').innerHTML=html;
+  }
+  function toolDone(){var r=ensure();if(!r.tool){r.tool=true;save();}ro.hidden=false;
+    if(ch.id!=='gray')ro.textContent='量到的結果：'+ch.evidence;feedback();hb.refresh();updNext();}
+  // V1.5（D-U14-01）：分開保存「切換過」(toggled) 與「目前開關狀態」(on)，每次切換都更新 on
+  function setTog(on){if(ch.id==='len')st.apart=on;else st.noBg=on;
+    tg.textContent=on?ch.tog[1]:ch.tog[0];tg.setAttribute('aria-pressed',on?'true':'false');}
+  tg.onclick=function(){
+    var on=!(ch.id==='len'?st.apart:st.noBg);setTog(on);DRAW[ch.id](ctx,st);
+    var r=ensure();r.toggled=true;r.on=on;save();updNext();
+  };
+  if(rec&&rec.on===true){setTog(true);DRAW[ch.id](ctx,st);}   // 重整時依目前值重畫；舊 v:4 資料沒有 on → 維持初始圖形
+  if(ch.id==='gray'){
+    var tb=card.querySelector('.toolBtn'),opened=false;
+    var base=document.createElement('canvas'),bctx=setup(base);   // 未加紅圈的底圖，只用來讀色值
+    function readAt(x,y){DRAW.gray(bctx,{noBg:st.noBg});var dpr=base.width/W,d=bctx.getImageData(Math.round(x*dpr),Math.round(y*dpr),1,1).data;return [d[0],d[1],d[2]];}
+    function bothText(seen){return '左方塊中央 RGB '+seen['左'].join(', ')+'；右方塊中央 RGB '+seen['右'].join(', ')+'。'+(seen['左'].join()===seen['右'].join()?'兩塊色值相同。':'');}
+    function openPicker(){   // 取色器一開就讀出兩塊中央色值
+      opened=true;var seen={'左':readAt(170,150),'右':readAt(470,150)};
+      st.picks=[[170,150],[470,150]];DRAW.gray(ctx,st);
+      tb.disabled=true;tb.textContent='取色器已開啟';
+      ro.hidden=false;ro.textContent='取色結果：'+bothText(seen)+' 也可以點圖上任一點讀色值。';
+      ensure().picks=seen;toolDone();
+    }
+    tb.onclick=openPicker;
+    cv.addEventListener('pointerdown',function(e){
+      if(!opened){ro.hidden=false;ro.textContent='先按「用取色器」，取色器一開就會讀出兩塊的色值。';return;}
+      var r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height,d=readAt(x,y);
+      ro.textContent='取色結果：'+bothText(rec.picks)+' 你點的位置 RGB '+d.join(', ')+'。';});
+    cv.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!opened){e.preventDefault();openPicker();}});
+    if(rec&&rec.tool){opened=true;rec.picks=rec.picks||{'左':[GRAY,GRAY,GRAY],'右':[GRAY,GRAY,GRAY]};st.picks=[[170,150],[470,150]];DRAW.gray(ctx,st);
+      tb.disabled=true;tb.textContent='取色器已開啟';ro.hidden=false;ro.textContent='取色結果：'+bothText(rec.picks);}
+  }else{
+    card.querySelector('.toolBtn').onclick=function(){this.disabled=true;toolDone();   // 一開就顯示結果，圖形同時移過去對齊
+      animate(700,function(t){st.t=t;DRAW[ch.id](ctx,st);},function(){st.done=true;DRAW[ch.id](ctx,st);});};
+    if(rec&&rec.tool){card.querySelector('.toolBtn').disabled=true;st.t=1;st.done=true;DRAW[ch.id](ctx,st);}
+  }
+  nextBtn.onclick=function(){
+    if(!canNext())return;
+    if(idx<CH.length-1){S.open=Math.max(S.open,idx+1);save();var n=$('ch-'+CH[idx+1].id);n.hidden=false;n.scrollIntoView({behavior:'smooth'});this.hidden=true;}
+    else{go(4);}
+  };
+  if(rec){if(rec.tool){ro.hidden=false;if(ch.id!=='gray')ro.textContent='量到的結果：'+ch.evidence;feedback();}hb.refresh();updNext();}
+});
+
+/* ================= 觀察紀錄與再試一次 ================= */
+var recordBuilt=false;
+function buildRecord(){
+  var h='<table style="width:100%;border-collapse:collapse;font-size:.92rem">';
+  h+='<tr><th style="text-align:left">挑戰</th><th>用的工具</th><th>切換的條件</th><th>看到的結果</th><th></th></tr>';
+  CH.forEach(function(ch){var r=S.ch[ch.id]||{};
+    h+='<tr><td>'+esc(ch.title.replace(/^挑戰.：/,''))+'</td><td>'+esc(ch.tool)+(r.tool?'':'（未打開）')+'</td><td>'+esc(ch.tog[0])+(r.toggled?'':'（未切換）')+'</td><td>'+esc(ch.evidence)+'</td>'+
+      '<td><button type="button" class="small retry" data-ch="'+ch.id+'">再試一次</button></td></tr>';});
+  $('record').innerHTML=h+'</table>';
+  $('record').querySelectorAll('.retry').forEach(function(b){b.onclick=function(){go(3);var c=$('ch-'+b.getAttribute('data-ch'));if(c){c.hidden=false;c.scrollIntoView({behavior:'smooth'});}};});
+  if(recordBuilt)return;recordBuilt=true;
+  var o='';CH.forEach(function(ch){o+='<label class="opt"><input type="radio" name="recheck" value="'+ch.id+'"><span>'+esc(ch.title)+'（工具：'+esc(ch.tool)+'）</span></label>';});
+  $('recheckOpts').innerHTML=o;
+  if(S.recheck)showDone();
+}
+function showDone(){
+  var x=document.querySelector('input[name=recheck][value="'+S.recheck.id+'"]');if(x)x.checked=true;$('recheckWhy').value=S.recheck.why;
+  document.querySelectorAll('#s4 input,#s4 textarea').forEach(function(x){x.disabled=true;});$('submitRecheck').disabled=true;
+  var ch=CH.filter(function(c){return c.id===S.recheck.id;})[0];
+  $('finalSummary').innerHTML='前測：已記錄 5 題（正解於後測後回看）<br>觀察紀錄：'+esc(ch.title)+'｜'+esc(S.recheck.why);
+  $('doneBox').hidden=false;
+}
+$('submitRecheck').onclick=function(){
+  if(S.recheck)return;
+  var r=document.querySelector('input[name=recheck]:checked'),w=$('recheckWhy').value.trim();
+  if(!r){msg('m4','先選一道挑戰。','err');return;}
+  if(!meaningfulZh(w,4)){msg('m4','用中文寫一句：我用什麼工具，看到什麼？（重複的字不算）','err');return;}
+  msg('m4','');S.recheck={id:r.value,why:w};save();showDone();
+};
+
+/* ================= 重新開始（只在確認後清除） ================= */
+$('resetAll').onclick=function(){
+  if(!confirm('確定要清除這台裝置上的單元 1 紀錄（前測、三道挑戰、觀察紀錄），從頭開始嗎？清除後無法復原。'))return;
+  try{localStorage.removeItem(LS_KEY);}catch(_){}
+  location.reload();
+};
+
+render();
+})();
+</script>
+</body>
+</html>
