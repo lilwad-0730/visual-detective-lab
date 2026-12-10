@@ -1,7 +1,286 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第二案 光影｜視知覺偵探實驗室</title>
-<style>body{margin:0;background:#0e1320;color:#f5f6fa;font:500 18px/1.7 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
-main{max-width:820px;margin:0 auto;padding:40px 20px 80px}h1{font-size:clamp(28px,5vw,44px);margin:0 0 6px;color:#3ee6e0}
-.min{display:inline-block;padding:2px 12px;border-radius:999px;background:#1c2542;font-size:15px;margin-bottom:18px}
-.box{margin-top:26px;padding:18px 20px;border-radius:14px;border:2px dashed #3a4670;background:#141b33;color:#c9d1e3}</style></head>
-<body><nav id="vdl-nav" aria-label="網站導覽" style="all:initial;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:10px 16px;background:#0b0f1a;border-bottom:2px solid #ffd23f;font:600 16px/1.4 'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif;position:relative;z-index:2147483000"><a href=".././" style="color:#ffd23f;text-decoration:none;font-weight:900;margin-right:auto;padding:6px 0">視知覺偵探實驗室</a><a href=".././" style="color:#f5f6fa;text-decoration:none;padding:6px 10px;border-radius:8px;">首頁</a><a href="../case0/" style="color:#f5f6fa;text-decoration:none;padding:6px 10px;border-radius:8px;">案發現場</a><a href="../case1/" style="color:#f5f6fa;text-decoration:none;padding:6px 10px;border-radius:8px;">第一案 線條</a><a href="../case2/" aria-current="page" style="color:#0e1320;text-decoration:none;padding:6px 10px;border-radius:8px;background:#ffd23f;font-weight:900;">第二案 光影</a><a href="../case3/" style="color:#f5f6fa;text-decoration:none;padding:6px 10px;border-radius:8px;">第三案 距離</a><a href="../log/" style="color:#f5f6fa;text-decoration:none;padding:6px 10px;border-radius:8px;">迭代紀錄</a></nav><main><h1>單元 3　第二案：光影的陷阱</h1><span class="min">15 分鐘</span><p>棋盤上的 A 格和 B 格，哪一格看起來比較深？切換陰影和周圍格子，看看兩格的明暗感怎麼變。用取色器比對色值，再把你看見的和量到的放在一起比較。</p><div class="box">這一案的互動教材準備中，近期開放。</div></main></body></html>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
+<style>
+/* case2 v2.2（C，T-C19：D-SV21-01）；v2.1（C，T-C18：D-SV2-01、03，B T-B14）；v2（T-C17）：單元 3 預告互動。完整教材準備中 */
+:root{--navy:#0e1320;--deep:#0a0e19;--paper:#f2f4f8;--yellow:#ffd23f;--cyan:#3ee6e0;--pink:#ff5c8a;--green:#5cf29a;--ink:#0e1320;--light:#f5f6fa;
+  --ch:var(--cyan);--m:clamp(16px,3vw,40px);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;font-weight:500;font-size:18px;line-height:1.6;color:var(--ink);background:var(--navy);overflow-x:hidden}
+h1,h2,h3{font-weight:900;letter-spacing:-.03em;line-height:1.02}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto}
+/* 章節封面：立體案卷＋準備中印章 */
+.cover{position:relative;background:var(--ch);padding:clamp(36px,6vw,80px) var(--m) clamp(48px,7vw,96px);overflow:hidden}
+.cover .in{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--m);align-items:center}
+.kick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.kick span{font-weight:900;font-size:15px;padding:4px 12px;border-radius:999px;border:2px solid var(--ink)}
+.cover h1{font-size:clamp(44px,7vw,100px)}
+.cover p{font-size:clamp(17px,1.6vw,21px);max-width:32em;margin-top:20px}
+.fold{perspective:1200px}
+.fold .bk{position:relative;aspect-ratio:4/3;background:var(--paper);transform-style:preserve-3d;transform:rotateX(calc(18deg + var(--rx,0deg))) rotateY(calc(-14deg + var(--ry,0deg))) rotateZ(-3deg);
+  box-shadow:0 50px 60px -30px #0e1320aa;transition:transform .2s linear}
+.fold .bk::before,.fold .bk::after{content:"";position:absolute;inset:0;background:#d5dbe6;transform:translateZ(-14px) translate(10px,10px)}
+.fold .bk::after{background:#b9c2d3;transform:translateZ(-28px) translate(20px,20px)}
+.fold .tab{position:absolute;bottom:100%;left:18px;height:34px;padding:7px 22px 0;background:var(--paper);font-weight:900;font-size:15px;white-space:nowrap;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 100%,0 100%)}
+.fold .art{position:absolute;inset:14% 12%;transform:translateZ(30px)}
+.fold svg{width:100%;height:100%;display:block}
+.stamp{position:absolute;right:-4%;bottom:8%;transform:translateZ(60px) rotate(-12deg);padding:10px 18px;border:5px solid var(--pink);color:var(--pink);font-weight:900;font-size:clamp(20px,2.4vw,30px);
+  background:#fffffff0;letter-spacing:.04em;animation:drop .8s var(--ease) .3s both}
+@keyframes drop{from{opacity:0;transform:translateZ(260px) rotate(-30deg) scale(1.6)}to{opacity:1;transform:translateZ(60px) rotate(-12deg)}}
+@media (max-width:820px){.cover .in{grid-template-columns:1fr}.fold{max-width:420px;margin:28px auto 0;width:86%}}
+
+/* 預告互動 */
+.try{background:var(--deep);color:var(--light);padding:clamp(48px,7vw,96px) var(--m)}
+.try .in{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(20px,3vw,44px);align-items:start}
+.try h2{font-size:clamp(32px,4.4vw,60px);margin-bottom:8px}.try h2 em{font-style:normal;color:var(--ch)}
+.pre{display:inline-block;margin:6px 0 18px;padding:6px 14px;background:var(--pink);color:var(--ink);font-weight:900;font-size:16px}
+.board{position:relative}
+.board canvas{display:block;width:100%;height:auto;border-radius:6px;background:#1a2340;box-shadow:0 0 0 1px #ffffff1f,0 50px 80px -40px #000;cursor:crosshair;touch-action:manipulation}
+.side{display:flex;flex-direction:column;gap:12px}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 16px;border-radius:10px;border:2px solid #ffffff33;background:#141c33;color:var(--light);font:inherit;font-size:17px;font-weight:900;cursor:pointer;text-align:left}
+.tog i{font-style:normal;font-size:14px;padding:3px 10px;border-radius:999px;background:#ffffff1a}
+.tog[aria-pressed=true]{border-color:var(--ch)}.tog[aria-pressed=true] i{background:var(--ch);color:var(--ink)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pick div{padding:10px 12px;border-radius:8px;background:#141c33;border:1px solid #ffffff1a}
+.pick small{display:block;font-size:13px;color:#aab3cc}
+.pick b{display:flex;align-items:center;gap:8px;font-size:20px;font-variant-numeric:tabular-nums}
+.pick b s{display:inline-block;width:22px;height:22px;border-radius:4px;border:2px solid #fff;text-decoration:none}
+.pick .wide{grid-column:1/3}
+.pickBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pickBtns .tog{justify-content:center}
+.board canvas:focus-visible{outline:3px solid var(--ch);outline-offset:3px}
+.note{font-size:15px;color:#aab3cc}
+@media (max-width:900px){.try .in{grid-template-columns:1fr}}
+.how{background:var(--paper);padding:clamp(48px,7vw,96px) var(--m)}
+.how h2{font-size:clamp(30px,4vw,52px);margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;perspective:1000px}
+.steps li{list-style:none;background:#fff;padding:20px;border-bottom:8px solid var(--ch);box-shadow:0 20px 30px -24px #0e1320aa;transition:transform .3s var(--ease)}
+.steps li:hover{transform:rotateX(8deg) translateY(-6px)}
+.steps b{display:block;font-size:22px;margin-bottom:6px}
+.steps{padding:0}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+footer{background:var(--green);padding:28px var(--m);font-size:15px}
+footer a{color:inherit;font-weight:900}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fold .bk{transform:rotateX(18deg) rotateY(-14deg) rotateZ(-3deg)}}
+.vdl-still *{transition:none!important;animation:none!important}
+.vdl-still .fold .bk{transform:rotateX(18deg) rotateY(-14deg) rotateZ(-3deg)}.vdl-still .steps li:hover{transform:none}
+</style>
+</head>
+<body>
+<!-- VDL 共用導覽列 v2.1（C，T-C18）：樣式全部以 #vdl-nav 為範圍，不影響頁面本體 --><style id="vdl-nav-css">html{scroll-padding-top:72px}
+#vdl-nav{position:sticky;top:0;z-index:1000;display:block;margin:0;padding:0;color:#f5f6fa;text-align:left;letter-spacing:0;
+  font:600 16px/1.4 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  background:rgba(11,15,26,.88);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
+#vdl-nav *{box-sizing:border-box;margin:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none}
+#vdl-nav .vdl-bar{position:relative;display:flex;align-items:center;gap:6px;max-width:1320px;margin:0 auto;padding:6px clamp(12px,3vw,32px);min-height:60px}
+#vdl-nav a{text-decoration:none}
+#vdl-nav .vdl-brand{display:flex;align-items:center;gap:10px;margin-right:auto;padding:8px 4px;font-weight:900;font-size:17px;white-space:nowrap;color:#fff}
+#vdl-nav .vdl-logo{width:30px;height:30px;flex:none;color:#fff;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+#vdl-nav .vdl-brand:hover .vdl-logo{transform:perspective(200px) rotateY(180deg)}
+#vdl-nav .vdl-links{display:flex;align-items:center;gap:2px;order:1}
+#vdl-nav .vdl-motion{order:2}#vdl-nav .vdl-menu{order:3}
+#vdl-nav .vdl-links a{position:relative;display:flex;align-items:center;gap:8px;padding:10px 11px;border-radius:10px;color:#c9d1e3;white-space:nowrap;transition:background .2s,color .2s}
+#vdl-nav .vdl-links a::before{content:"";flex:none;width:9px;height:9px;border-radius:2px;background:var(--vc);transform:rotate(45deg)}
+#vdl-nav .vdl-links a:hover{background:rgba(255,255,255,.08);color:#fff}
+#vdl-nav .vdl-links a[aria-current=page]{color:#fff;background:rgba(255,255,255,.1);font-weight:900}
+#vdl-nav .vdl-links a[aria-current=page]::after{content:"";position:absolute;left:11px;right:11px;bottom:2px;height:3px;border-radius:3px;background:var(--vc)}
+#vdl-nav .vdl-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:transparent;color:#f5f6fa;cursor:pointer;font-size:15px;white-space:nowrap}
+#vdl-nav .vdl-btn:hover{background:rgba(255,255,255,.08)}
+#vdl-nav .vdl-motion[aria-pressed=true]{background:#f5f6fa;color:#0b0f1a}
+#vdl-nav .vdl-menu{display:none}
+#vdl-nav .vdl-burger{position:relative;display:inline-block;width:18px;height:14px}
+#vdl-nav .vdl-burger i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .25s}
+#vdl-nav .vdl-burger i:nth-child(1){top:0}#vdl-nav .vdl-burger i:nth-child(2){top:6px}#vdl-nav .vdl-burger i:nth-child(3){top:12px}
+#vdl-nav .vdl-menu[aria-expanded=true] .vdl-burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+#vdl-nav .vdl-menu[aria-expanded=true] .vdl-burger i:nth-child(2){opacity:0}
+#vdl-nav .vdl-menu[aria-expanded=true] .vdl-burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+#vdl-nav :focus-visible{outline:3px solid var(--vac);outline-offset:2px}
+#vdl-nav .vdl-prog{height:3px}
+#vdl-nav .vdl-prog i{display:block;height:100%;background:var(--vac);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:1100px){
+  #vdl-nav .vdl-menu{display:inline-flex}
+  #vdl-nav .vdl-links{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;align-items:stretch;gap:4px;
+    padding:10px clamp(12px,3vw,32px) 18px;background:#0b0f1a;border-bottom:1px solid rgba(255,255,255,.14);box-shadow:0 30px 40px -20px rgba(0,0,0,.9);
+    max-height:calc(100vh - 70px);overflow:auto}
+  #vdl-nav .vdl-links.vdl-open{display:flex}
+  #vdl-nav .vdl-links a{min-height:52px;padding:12px 14px;font-size:18px;gap:14px}
+  #vdl-nav .vdl-links a[aria-current=page]::after{left:0;right:auto;top:10px;bottom:10px;width:4px;height:auto}
+}
+@media (max-width:420px){
+  #vdl-nav .vdl-brand{font-size:15px;gap:7px}#vdl-nav .vdl-logo{width:26px;height:26px}
+  #vdl-nav .vdl-btn{padding:8px 10px;font-size:14px;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){#vdl-nav *{transition:none!important}}
+.vdl-still #vdl-nav *{transition:none!important}</style><header id="vdl-nav" style="--vac:#3ee6e0"><div class="vdl-bar"><a class="vdl-brand" href=".././"><svg class="vdl-logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6.5 13q6.5-7 13 0q-6.5 7-13 0z" fill="var(--vac)"/><circle cx="13" cy="13" r="2.4" fill="#0b0f1a"/><path d="M20.5 20.5l8 8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><span>視知覺偵探實驗室</span></a><button type="button" class="vdl-btn vdl-menu" aria-expanded="false" aria-controls="vdl-links"><span class="vdl-burger" aria-hidden="true"><i></i><i></i><i></i></span>選單</button><nav id="vdl-links" class="vdl-links" aria-label="網站導覽"><a href=".././" style="--vc:#f5f6fa">首頁</a><a href="../case0/" style="--vc:#9fb4ff">案發現場</a><a href="../case1/" style="--vc:#ffd23f">第一案 線條</a><a href="../case2/" style="--vc:#3ee6e0" aria-current="page">第二案 光影</a><a href="../case3/" style="--vc:#ff5c8a">第三案 距離</a><a href="../log/" style="--vc:#5cf29a">迭代紀錄</a></nav><button type="button" class="vdl-btn vdl-motion" aria-pressed="false">關閉動畫</button></div><div class="vdl-prog" aria-hidden="true"><i></i></div></header><script>(function(){
+  var nav=document.getElementById('vdl-nav');if(!nav)return;
+  var links=nav.querySelector('.vdl-links'),menu=nav.querySelector('.vdl-menu'),mb=nav.querySelector('.vdl-motion'),bar=nav.querySelector('.vdl-prog i');
+  function setOpen(v){links.classList.toggle('vdl-open',v);menu.setAttribute('aria-expanded',v?'true':'false');}
+  menu.addEventListener('click',function(){setOpen(menu.getAttribute('aria-expanded')!=='true');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){setOpen(false);menu.focus();}});
+  document.addEventListener('click',function(e){if(!nav.contains(e.target))setOpen(false);});
+  links.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+  /* D-SV2-02：焦點離開選單按鈕和面板時自動收合 */
+  nav.addEventListener('focusout',function(e){var t=e.relatedTarget;if(menu.getAttribute('aria-expanded')==='true'&&t&&t!==menu&&!links.contains(t))setOpen(false);});
+  /* 捲動進度條：讓學生知道目前讀到頁面哪裡 */
+  var ticking=false;
+  function prog(){ticking=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';}
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(prog);}},{passive:true});
+  addEventListener('resize',prog);prog();
+  /* 關閉動畫：只在有立體特效的頁面出現；狀態存在 vp_motion_off */
+  if(mb){
+    var root=document.documentElement,k='vp_motion_off',off=false;
+    var set=function(v){off=v;root.classList.toggle('vdl-still',v);mb.textContent=v?'開啟動畫':'關閉動畫';mb.setAttribute('aria-pressed',v?'true':'false');
+      try{document.dispatchEvent(new CustomEvent('vdl-motion',{detail:{off:v}}));}catch(_){}};
+    try{off=localStorage.getItem(k)==='1';}catch(_){}
+    set(off);
+    mb.addEventListener('click',function(){set(!off);try{localStorage.setItem(k,off?'1':'0');}catch(_){}});
+  }
+})();</script>
+<header class="cover" aria-labelledby="h1">
+  <div class="wrap in">
+    <div>
+      <div class="kick"><span>單元 3</span><span>15 分鐘</span></div>
+      <h1 id="h1">第二案：<br>光影的陷阱</h1>
+      <p>棋盤上的 A 格和 B 格，哪一格看起來比較深？切換陰影和周圍格子，看看兩格的明暗感怎麼變。用取色器比對色值，再把你看見的和量到的放在一起比較。</p>
+    </div>
+    <div class="fold" id="fold" aria-hidden="true"><div class="bk"><span class="tab">案卷 02</span>
+      <div class="art"><svg viewBox="0 0 200 150"><g transform="translate(100 20) scale(1 .55) rotate(45)">
+        <rect x="0" y="0" width="30" height="30" fill="#c8c8c8"/><rect x="30" y="0" width="30" height="30" fill="#787878"/><rect x="60" y="0" width="30" height="30" fill="#c8c8c8"/>
+        <rect x="0" y="30" width="30" height="30" fill="#787878"/><rect x="30" y="30" width="30" height="30" fill="#c8c8c8"/><rect x="60" y="30" width="30" height="30" fill="#787878"/>
+        <rect x="0" y="60" width="30" height="30" fill="#c8c8c8"/><rect x="30" y="60" width="30" height="30" fill="#787878"/><rect x="60" y="60" width="30" height="30" fill="#c8c8c8"/></g>
+        <ellipse cx="150" cy="70" rx="16" ry="6" fill="#2f9b6a"/><rect x="134" y="40" width="32" height="30" fill="#3fbf85"/><ellipse cx="150" cy="40" rx="16" ry="6" fill="#6fe0ad"/></svg></div>
+      <span class="stamp">完整教材準備中</span></div></div>
+  </div>
+</header>
+
+<main>
+<section class="try" aria-labelledby="try-h">
+  <div class="wrap">
+    <h2 id="try-h">預告互動：<em>陰影開著時，同一個灰，兩種感覺</em></h2>
+    <span class="pre">這是預告小互動，完整教材準備中</span>
+    <div class="in">
+      <div class="board"><canvas id="cb" width="600" height="380" tabindex="0" aria-label="棋盤與圓柱，A 格在亮處、B 格在陰影裡。方向鍵選格，Enter 取色" aria-describedby="kbHint"></canvas></div>
+      <div class="side">
+        <button type="button" class="tog" id="tShadow" aria-pressed="true">圓柱的陰影<i>開</i></button>
+        <button type="button" class="tog" id="tSurr" aria-pressed="true">周圍格子<i>開</i></button>
+        <button type="button" class="tog" id="tBar" aria-pressed="false">連接 A、B 的灰條<i>關</i></button>
+        <div class="pick" aria-live="polite">
+          <div><small>A 格色值</small><b><s id="swA"></s><span id="vA">–</span></b></div>
+          <div><small>B 格色值</small><b><s id="swB"></s><span id="vB">–</span></b></div>
+          <div class="wide"><small>取色器：點棋盤上任一處</small><b><s id="swP"></s><span id="vP">還沒取色</span></b></div>
+        </div>
+        <div class="pickBtns"><button type="button" class="tog" id="pA">取 A 格</button><button type="button" class="tog" id="pB">取 B 格</button></div>
+        <p class="note" id="kbHint">用鍵盤：按 Tab 到棋盤，方向鍵選格，Enter 取色；或按上方「取 A 格／取 B 格」。</p>
+        <p class="note">先保留陰影，切換周圍格子，比一比兩格的觀感和色值。再關掉陰影，看看 B 格的色值怎麼變。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">完整教材會怎麼玩</h2>
+    <ol class="steps">
+      <li><b>切換一個條件</b>一次切換一項周圍線索。</li>
+      <li><b>立刻看變化</b>先看兩格的深淺，再用取色器讀 A、B 的色值。</li>
+      <li><b>比較後再試</b>把看見的和量到的放在一起比，再換一個條件。</li>
+    </ol>
+  </div>
+</section>
+</main>
+<footer>棋盤與圓柱為程式即時繪製。<a href="../">← 回首頁</a>　<a href="../case3/">下一案：距離的陷阱 →</a></footer>
+
+<script>
+(function(){
+  var root=document.documentElement,mq=matchMedia('(prefers-reduced-motion: reduce)');
+  function calm(){return mq.matches||root.classList.contains('vdl-still');}
+  function $(id){return document.getElementById(id);}
+  /* 封面案卷隨滑鼠傾斜 */
+  var fold=$('fold').firstElementChild,cover=document.querySelector('.cover');
+  cover.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'||calm())return;var r=cover.getBoundingClientRect();
+    fold.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*16).toFixed(1)+'deg');fold.style.setProperty('--rx',((.5-(e.clientY-r.top)/r.height)*12).toFixed(1)+'deg');});
+  cover.addEventListener('pointerleave',function(){fold.style.removeProperty('--rx');fold.style.removeProperty('--ry');});
+
+  /* 棋盤：亮格 200、暗格 120；陰影中心把亮度乘 0.6 → 陰影裡的亮格剛好也是 120 */
+  var cv=$('cb'),W=600,H=380,r=Math.min(2,window.devicePixelRatio||1);cv.width=W*r;cv.height=H*r;var c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);
+  var N=6,S=46,E1=[S*.82,S*.44],E2=[-S*.82,S*.44],O=[W/2-10,58];
+  var A=[1,2],B=[3,3],SC=[3.5,3.5],CORE=0.9,FADE=1.9;
+  var st={shadow:true,surr:true,bar:false},picked=null,cur=[A[0],A[1]],focused=false;
+  /* D-SV2-01：圓柱移到 B 格右後方，A、B 兩格完整可見 */
+  var CYL=null,CR=30,CH=96;
+  function scr(u,v){return [O[0]+u*E1[0]+v*E2[0],O[1]+u*E1[1]+v*E2[1]];}
+  function inv(x,y){var dx=x-O[0],dy=y-O[1],det=E1[0]*E2[1]-E1[1]*E2[0];return [(dx*E2[1]-dy*E2[0])/det,(E1[0]*dy-E1[1]*dx)/det];}
+  function isA(i,j){return i===A[0]&&j===A[1];}function isB(i,j){return i===B[0]&&j===B[1];}
+  function shade(u,v){if(!st.shadow)return 1;var d=Math.hypot(u-SC[0],v-SC[1]);if(d<=CORE)return .6;if(d>=FADE)return 1;var k=(d-CORE)/(FADE-CORE);k=k*k*(3-2*k);return .6+.4*k;}
+  function base(i,j){return (i+j)%2?120:200;}
+  function val(i,j,u,v){if(!st.surr&&!isA(i,j)&&!isB(i,j))return 165;return Math.round(base(i,j)*shade(u,v));}
+  function cell(i,j){return val(i,j,i+.5,j+.5);}
+  function quad(u0,v0,u1,v1){var p=[scr(u0,v0),scr(u1,v0),scr(u1,v1),scr(u0,v1)];c.beginPath();c.moveTo(p[0][0],p[0][1]);for(var k=1;k<4;k++)c.lineTo(p[k][0],p[k][1]);c.closePath();}
+  function g(v){return 'rgb('+v+','+v+','+v+')';}
+  function draw(){
+    c.clearRect(0,0,W,H);c.fillStyle='#1a2340';c.fillRect(0,0,W,H);
+    var i,j,a,b,M=6;
+    /* 棋盤側面厚度 */
+    c.fillStyle='#0b0f1a';var p0=scr(0,N),p1=scr(N,N),p2=scr(N,0);c.beginPath();c.moveTo(p0[0],p0[1]);c.lineTo(p1[0],p1[1]);c.lineTo(p2[0],p2[1]);c.lineTo(p2[0],p2[1]+16);c.lineTo(p1[0],p1[1]+16);c.lineTo(p0[0],p0[1]+16);c.closePath();c.fill();
+    for(i=0;i<N;i++)for(j=0;j<N;j++){
+      var flat=!st.shadow||(!st.surr&&!isA(i,j)&&!isB(i,j))||isA(i,j)||isB(i,j);
+      if(flat){quad(i,j,i+1,j+1);c.fillStyle=g(cell(i,j));c.fill();c.strokeStyle=g(cell(i,j));c.lineWidth=.6;c.stroke();continue;}
+      for(a=0;a<M;a++)for(b=0;b<M;b++){var u0=i+a/M,v0=j+b/M,u1=u0+1/M,v1=v0+1/M,vv=val(i,j,(u0+u1)/2,(v0+v1)/2);quad(u0,v0,u1,v1);c.fillStyle=g(vv);c.fill();c.strokeStyle=g(vv);c.lineWidth=.6;c.stroke();}
+    }
+    /* A、B 兩格：整格用格子中心的色值（B 完全落在陰影核心裡） */
+    if(st.bar){var pa=scr(A[0]+.5,A[1]+.5),pb=scr(B[0]+.5,B[1]+.5);c.strokeStyle=g(cell(A[0],A[1]));c.lineWidth=16;c.lineCap='butt';c.beginPath();c.moveTo(pa[0],pa[1]);c.lineTo(pb[0],pb[1]);c.stroke();}
+    /* 圓柱 */
+    var cb=scr(5.2,3.2),R=CR,Hc=CH;CYL=cb;
+    var gr=c.createLinearGradient(cb[0]-R,0,cb[0]+R,0);gr.addColorStop(0,'#1f7a52');gr.addColorStop(.55,'#4fd197');gr.addColorStop(1,'#2a9466');
+    c.fillStyle=gr;c.beginPath();c.ellipse(cb[0],cb[1],R,R*.42,0,0,Math.PI);c.lineTo(cb[0]-R,cb[1]-Hc);c.ellipse(cb[0],cb[1]-Hc,R,R*.42,0,Math.PI,0,true);c.closePath();c.fill();
+    c.fillStyle='#7fe8b9';c.beginPath();c.ellipse(cb[0],cb[1]-Hc,R,R*.42,0,0,7);c.fill();
+    c.font='900 22px "Noto Sans TC",sans-serif';c.textAlign='center';c.textBaseline='middle';
+    [[A,'A'],[B,'B']].forEach(function(t){var p=scr(t[0][0]+.5,t[0][1]+.5),v=cell(t[0][0],t[0][1]);c.fillStyle=v>150?'#0e1320':'#f5f6fa';c.fillText(t[1],p[0],p[1]+1);});
+    if(picked&&picked.k==='cell'){quad(picked.i,picked.j,picked.i+1,picked.j+1);c.strokeStyle='#ff5c8a';c.lineWidth=3;c.stroke();}
+    if(focused){quad(cur[0],cur[1],cur[0]+1,cur[1]+1);c.save();c.setLineDash([5,4]);c.strokeStyle='#3ee6e0';c.lineWidth=3;c.stroke();c.restore();}
+    var va=cell(A[0],A[1]),vb=cell(B[0],B[1]);
+    $('vA').textContent='RGB '+va+'・'+va+'・'+va;$('swA').style.background=g(va);
+    $('vB').textContent='RGB '+vb+'・'+vb+'・'+vb;$('swB').style.background=g(vb);
+    if(picked)report();
+    cv.setAttribute('aria-label','棋盤：陰影'+(st.shadow?'開':'關')+'，周圍格子'+(st.surr?'開':'關')+'；A 格色值 '+va+'，B 格色值 '+vb);
+  }
+  function bindTog(id,key){var b=$(id);b.addEventListener('click',function(){st[key]=!st[key];b.setAttribute('aria-pressed',st[key]);b.querySelector('i').textContent=st[key]?'開':'關';
+    /* D-SV21-01：切換後依原點重新取目前看得到的物件（例如關掉灰條後改讀底下的格子），取色區不留舊樣本 */
+    if(picked&&picked.x!=null)pickAt(picked.x,picked.y);else draw();});}
+  bindTog('tShadow','shadow');bindTog('tSurr','surr');bindTog('tBar','bar');
+  /* 取色：先判斷點到什麼物件（圓柱、灰條、格子），回報的就是那個物件畫出來的顏色 */
+  function onCyl(x,y){if(!CYL)return false;var dx=x-CYL[0];if(Math.abs(dx)>CR)return false;var e=CR*.42*Math.sqrt(1-dx*dx/(CR*CR));return y>=CYL[1]-CH-e&&y<=CYL[1]+e;}
+  function onBar(x,y){if(!st.bar)return false;var a=scr(A[0]+.5,A[1]+.5),b=scr(B[0]+.5,B[1]+.5),vx=b[0]-a[0],vy=b[1]-a[1],t=((x-a[0])*vx+(y-a[1])*vy)/(vx*vx+vy*vy);
+    if(t<0||t>1)return false;return Math.hypot(a[0]+t*vx-x,a[1]+t*vy-y)<=8;}
+  function pixel(x,y){var d=c.getImageData(Math.round(x*r),Math.round(y*r),1,1).data;return [d[0],d[1],d[2]];}
+  function pickAt(x,y){
+    if(onCyl(x,y)){picked={k:'cyl',x:x,y:y};}
+    else if(onBar(x,y)){picked={k:'bar',x:x,y:y};}
+    else{var q=inv(x,y),i=Math.floor(q[0]),j=Math.floor(q[1]);if(!(i>=0&&i<N&&j>=0&&j<N))return;picked={k:'cell',i:i,j:j,u:q[0],v:q[1],x:x,y:y};}
+    draw();}
+  function pickCell(i,j){picked={k:'cell',i:i,j:j,u:i+.5,v:j+.5};draw();}
+  function report(){var t,col;
+    if(picked.k==='cyl'){col=pixel(picked.x,picked.y);t='圓柱（不是格子）RGB '+col.join('・');$('swP').style.background='rgb('+col.join(',')+')';}
+    else if(picked.k==='bar'){var v=cell(A[0],A[1]);t='灰條（不是格子）RGB '+v+'・'+v+'・'+v;$('swP').style.background=g(v);}
+    else{var i=picked.i,j=picked.j,flat=isA(i,j)||isB(i,j)||!st.shadow||!st.surr,vp=flat?cell(i,j):val(i,j,(Math.floor(picked.u*6)+.5)/6,(Math.floor(picked.v*6)+.5)/6);
+      t=(isA(i,j)?'A 格　':isB(i,j)?'B 格　':'格子　')+'RGB '+vp+'・'+vp+'・'+vp;$('swP').style.background=g(vp);}
+    $('vP').textContent=t;}
+  cv.addEventListener('click',function(e){var rc=cv.getBoundingClientRect();pickAt((e.clientX-rc.left)*W/rc.width,(e.clientY-rc.top)*H/rc.height);});
+  /* D-SV2-03：鍵盤取色。方向鍵移動虛線框，Enter／空白鍵取該格中心；按鈕直接取 A、B */
+  cv.addEventListener('focus',function(){focused=true;draw();});cv.addEventListener('blur',function(){focused=false;draw();});
+  cv.addEventListener('keydown',function(e){var m={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];
+    if(m){e.preventDefault();cur=[Math.max(0,Math.min(N-1,cur[0]+m[0])),Math.max(0,Math.min(N-1,cur[1]+m[1]))];draw();}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();pickCell(cur[0],cur[1]);}});
+  $('pA').addEventListener('click',function(){pickCell(A[0],A[1]);});$('pB').addEventListener('click',function(){pickCell(B[0],B[1]);});
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -54,7 +54,76 @@ canvas.fig{display:block;width:100%;height:auto;border-radius:12px;border:2px so
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body><nav id="vdl-nav" aria-label="網站導覽" style="all:initial;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:10px 16px;background:#0b0f1a;border-bottom:2px solid #ffd23f;font:600 16px/1.4 'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif;position:relative;z-index:2147483000"><a href=".././" style="color:#ffd23f;text-decoration:none;font-weight:900;margin-right:auto;padding:6px 0">視知覺偵探實驗室</a><a href=".././" style="color:#f5f6fa;text-decoration:none;padding:6px 10px;border-radius:8px;">首頁</a><a href="../case0/" aria-current="page" style="color:#0e1320;text-decoration:none;padding:6px 10px;border-radius:8px;background:#ffd23f;font-weight:900;">案發現場</a><a href="../case1/" style="color:#f5f6fa;text-decoration:none;padding:6px 10px;border-radius:8px;">第一案 線條</a><a href="../case2/" style="color:#f5f6fa;text-decoration:none;padding:6px 10px;border-radius:8px;">第二案 光影</a><a href="../case3/" style="color:#f5f6fa;text-decoration:none;padding:6px 10px;border-radius:8px;">第三案 距離</a><a href="../log/" style="color:#f5f6fa;text-decoration:none;padding:6px 10px;border-radius:8px;">迭代紀錄</a></nav>
+<body><!-- VDL 共用導覽列 v2.1（C，T-C18）：樣式全部以 #vdl-nav 為範圍，不影響頁面本體 --><style id="vdl-nav-css">html{scroll-padding-top:72px}
+#vdl-nav{position:sticky;top:0;z-index:1000;display:block;margin:0;padding:0;color:#f5f6fa;text-align:left;letter-spacing:0;
+  font:600 16px/1.4 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  background:rgba(11,15,26,.88);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
+#vdl-nav *{box-sizing:border-box;margin:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none}
+#vdl-nav .vdl-bar{position:relative;display:flex;align-items:center;gap:6px;max-width:1320px;margin:0 auto;padding:6px clamp(12px,3vw,32px);min-height:60px}
+#vdl-nav a{text-decoration:none}
+#vdl-nav .vdl-brand{display:flex;align-items:center;gap:10px;margin-right:auto;padding:8px 4px;font-weight:900;font-size:17px;white-space:nowrap;color:#fff}
+#vdl-nav .vdl-logo{width:30px;height:30px;flex:none;color:#fff;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+#vdl-nav .vdl-brand:hover .vdl-logo{transform:perspective(200px) rotateY(180deg)}
+#vdl-nav .vdl-links{display:flex;align-items:center;gap:2px;order:1}
+#vdl-nav .vdl-motion{order:2}#vdl-nav .vdl-menu{order:3}
+#vdl-nav .vdl-links a{position:relative;display:flex;align-items:center;gap:8px;padding:10px 11px;border-radius:10px;color:#c9d1e3;white-space:nowrap;transition:background .2s,color .2s}
+#vdl-nav .vdl-links a::before{content:"";flex:none;width:9px;height:9px;border-radius:2px;background:var(--vc);transform:rotate(45deg)}
+#vdl-nav .vdl-links a:hover{background:rgba(255,255,255,.08);color:#fff}
+#vdl-nav .vdl-links a[aria-current=page]{color:#fff;background:rgba(255,255,255,.1);font-weight:900}
+#vdl-nav .vdl-links a[aria-current=page]::after{content:"";position:absolute;left:11px;right:11px;bottom:2px;height:3px;border-radius:3px;background:var(--vc)}
+#vdl-nav .vdl-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:transparent;color:#f5f6fa;cursor:pointer;font-size:15px;white-space:nowrap}
+#vdl-nav .vdl-btn:hover{background:rgba(255,255,255,.08)}
+#vdl-nav .vdl-motion[aria-pressed=true]{background:#f5f6fa;color:#0b0f1a}
+#vdl-nav .vdl-menu{display:none}
+#vdl-nav .vdl-burger{position:relative;display:inline-block;width:18px;height:14px}
+#vdl-nav .vdl-burger i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .25s}
+#vdl-nav .vdl-burger i:nth-child(1){top:0}#vdl-nav .vdl-burger i:nth-child(2){top:6px}#vdl-nav .vdl-burger i:nth-child(3){top:12px}
+#vdl-nav .vdl-menu[aria-expanded=true] .vdl-burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+#vdl-nav .vdl-menu[aria-expanded=true] .vdl-burger i:nth-child(2){opacity:0}
+#vdl-nav .vdl-menu[aria-expanded=true] .vdl-burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+#vdl-nav :focus-visible{outline:3px solid var(--vac);outline-offset:2px}
+#vdl-nav .vdl-prog{height:3px}
+#vdl-nav .vdl-prog i{display:block;height:100%;background:var(--vac);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:1100px){
+  #vdl-nav .vdl-menu{display:inline-flex}
+  #vdl-nav .vdl-links{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;align-items:stretch;gap:4px;
+    padding:10px clamp(12px,3vw,32px) 18px;background:#0b0f1a;border-bottom:1px solid rgba(255,255,255,.14);box-shadow:0 30px 40px -20px rgba(0,0,0,.9);
+    max-height:calc(100vh - 70px);overflow:auto}
+  #vdl-nav .vdl-links.vdl-open{display:flex}
+  #vdl-nav .vdl-links a{min-height:52px;padding:12px 14px;font-size:18px;gap:14px}
+  #vdl-nav .vdl-links a[aria-current=page]::after{left:0;right:auto;top:10px;bottom:10px;width:4px;height:auto}
+}
+@media (max-width:420px){
+  #vdl-nav .vdl-brand{font-size:15px;gap:7px}#vdl-nav .vdl-logo{width:26px;height:26px}
+  #vdl-nav .vdl-btn{padding:8px 10px;font-size:14px;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){#vdl-nav *{transition:none!important}}
+.vdl-still #vdl-nav *{transition:none!important}</style><header id="vdl-nav" style="--vac:#9fb4ff"><div class="vdl-bar"><a class="vdl-brand" href=".././"><svg class="vdl-logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6.5 13q6.5-7 13 0q-6.5 7-13 0z" fill="var(--vac)"/><circle cx="13" cy="13" r="2.4" fill="#0b0f1a"/><path d="M20.5 20.5l8 8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><span>視知覺偵探實驗室</span></a><button type="button" class="vdl-btn vdl-menu" aria-expanded="false" aria-controls="vdl-links"><span class="vdl-burger" aria-hidden="true"><i></i><i></i><i></i></span>選單</button><nav id="vdl-links" class="vdl-links" aria-label="網站導覽"><a href=".././" style="--vc:#f5f6fa">首頁</a><a href="../case0/" style="--vc:#9fb4ff" aria-current="page">案發現場</a><a href="../case1/" style="--vc:#ffd23f">第一案 線條</a><a href="../case2/" style="--vc:#3ee6e0">第二案 光影</a><a href="../case3/" style="--vc:#ff5c8a">第三案 距離</a><a href="../log/" style="--vc:#5cf29a">迭代紀錄</a></nav></div><div class="vdl-prog" aria-hidden="true"><i></i></div></header><script>(function(){
+  var nav=document.getElementById('vdl-nav');if(!nav)return;
+  var links=nav.querySelector('.vdl-links'),menu=nav.querySelector('.vdl-menu'),mb=nav.querySelector('.vdl-motion'),bar=nav.querySelector('.vdl-prog i');
+  function setOpen(v){links.classList.toggle('vdl-open',v);menu.setAttribute('aria-expanded',v?'true':'false');}
+  menu.addEventListener('click',function(){setOpen(menu.getAttribute('aria-expanded')!=='true');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){setOpen(false);menu.focus();}});
+  document.addEventListener('click',function(e){if(!nav.contains(e.target))setOpen(false);});
+  links.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false);});
+  /* D-SV2-02：焦點離開選單按鈕和面板時自動收合 */
+  nav.addEventListener('focusout',function(e){var t=e.relatedTarget;if(menu.getAttribute('aria-expanded')==='true'&&t&&t!==menu&&!links.contains(t))setOpen(false);});
+  /* 捲動進度條：讓學生知道目前讀到頁面哪裡 */
+  var ticking=false;
+  function prog(){ticking=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';}
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(prog);}},{passive:true});
+  addEventListener('resize',prog);prog();
+  /* 關閉動畫：只在有立體特效的頁面出現；狀態存在 vp_motion_off */
+  if(mb){
+    var root=document.documentElement,k='vp_motion_off',off=false;
+    var set=function(v){off=v;root.classList.toggle('vdl-still',v);mb.textContent=v?'開啟動畫':'關閉動畫';mb.setAttribute('aria-pressed',v?'true':'false');
+      try{document.dispatchEvent(new CustomEvent('vdl-motion',{detail:{off:v}}));}catch(_){}};
+    try{off=localStorage.getItem(k)==='1';}catch(_){}
+    set(off);
+    mb.addEventListener('click',function(){set(!off);try{localStorage.setItem(k,off?'1':'0');}catch(_){}});
+  }
+})();</script>
 <div class="wrap">
 <header>
   <h1>案發現場：<br>你的眼睛可靠嗎？</h1>
