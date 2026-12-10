@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
-<title>單元2｜第一案：線條的陷阱（繆勒－萊爾錯覺測量器 V2.5.1）</title>
+<title>單元2｜第一案：線條的陷阱（繆勒－萊爾錯覺測量器 V2.5.2）</title>
 <style>
 :root{--bg:#12161f;--panel:#1b2130;--panel2:#232b3e;--ink:#eef1f7;--mute:#9aa6bf;--a:#5ab0ff;--b:#ffb24d;
   --ok:#5fd39a;--warn:#ffd25a;--bad:#ff7a7a;--line:#33405c;--r:14px}
@@ -170,7 +170,7 @@ a{color:var(--yel);text-underline-offset:3px}.sheet a{color:#174f94}
 @media (max-width:600px){.tabs{gap:2px;padding:0;overflow:visible}.tabs li{min-width:0;flex:1 1 0;font-size:17px;padding:9px 2px;white-space:normal;line-height:1.2}.tabs li.done::before{content:''}
  .cover.hasPic{grid-template-columns:1fr}.pic .frame{transform:none}.pic img{max-height:240px}}
 
-/* V2.2：手機預測頁緊湊版 */
+/* V2.2：手機版緊湊樣式 */
 @media (max-width:600px){
  header.band{padding:16px 16px 14px}header.band h1{font-size:34px}header.band .meta{margin-top:8px;font-size:16px;gap:6px 12px}header.band .meta button{min-height:36px;padding:4px 12px}
  .tabs{margin-top:14px}.tabs li{padding:7px 2px}
@@ -206,7 +206,7 @@ a{color:var(--yel);text-underline-offset:3px}.sheet a{color:#174f94}
 <div class="wrap">
 <header class="band">
   <h1>第一案：<br>線條的陷阱</h1>
-  <div class="meta"><span>繆勒－萊爾錯覺測量器 V2.5.1｜約 20 分鐘</span><button type="button" id="motionBtn" aria-pressed="false">關閉動畫</button></div>
+  <div class="meta"><span>繆勒－萊爾錯覺測量器 V2.5.2｜約 20 分鐘</span><button type="button" id="motionBtn" aria-pressed="false">關閉動畫</button></div>
 </header>
 <ol class="tabs" id="steps" aria-label="案卷進度"></ol>
 
@@ -375,8 +375,7 @@ a{color:var(--yel);text-underline-offset:3px}.sheet a{color:#174f94}
 <details class="card sub" style="margin-top:20px">
   <summary>版本資訊與圖片出處</summary>
   <p class="small">圖片：「<a href="https://commons.wikimedia.org/wiki/File:Versuchsmaterial_zur_Untersuchung_der_M%C3%BCller-Lyer-Illusion.jpg" target="_blank" rel="noopener">Versuchsmaterial zur Untersuchung der Müller-Lyer-Illusion</a>」，JohUllrich 攝，<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>，經 Wikimedia Commons。只縮小尺寸，未裁切或改色。</p>
-  <p class="small">V2.5.1（2026-12-10）｜v2.5.1：錯答回饋不再透露答案（D-V24-02）。<br>V2.5（2026-12-10，舊版）｜v2.5：B 用語修正與答錯隱藏下一步。<br>V2.4（2026-12-10，舊版）｜v2.4：依使用者 12/10 決定，模擬式學習改為看圖及自由調整，新增自由調整區（看結果只答一題、即時回饋；遷移題只選選項）。9 筆中有 8 筆以上未調整時視為需重測（依 D 回歸 v2.3）；遷移題理由欄與示例比較的文字欄移除。量測邏輯未改。<br>V2.3（2026-12-10，舊版）｜v2.3：依使用者 12/10 決定改為模擬式學習（B 規格 simulation_mode_spec_v1.md C1–C6）：選完變因即可開始蒐證，刪除預測、線索、理由與鎖定；讀圖與結論合為一次證據檢查（四選一＋兩組證據，系統帶入數值組句）；近起點複查改為結構化選擇；結案改「這一批的發現」；補充說明改選填。9 筆量測、有號偏差、三輪施測、pointerId、圖表邏輯未改。<br>以下為舊版（2026-12-10）：<br>V2.2（2026-12-10）｜依 B 審查 T-B8 與 A 指令：手機預測頁縮小卡片與間距；成因說明（牆角透視、其他解釋、實驗限制、來源）從學習內容頁移到解釋頁；「控制變因」改為「公平比較」。邏輯未改。<br>V2.1（2026-12-10）｜依使用者試玩回饋與 A 的 T-C8：視覺改為彩色章節（第一案黃色）、案卷索引標籤進度、立體卡片（可關動畫）；預測頁與學習內容頁改用 B 精簡文案（unit2_pred_concise_v1.md）；理由改兩格填空。測量區與判定邏輯未改。<br>V2.0（2026-12-10，凍結版）｜依 A 最終指令：B-V13-01、B-V13-02 文案；結案卡改「流程完成」；解釋未引用數據時標「解釋待補充」；9 筆皆未調整時加註。已知限制：通順但敷衍的中文解釋仍可完成流程。<br>V1.3（2026-12-10）｜依 A 第 3 輪指令（D 回歸 D-V12-01～03）：證據組依判斷檢查；結論分「系統核對的結論句」與「自由解釋（已記錄，待老師／同儕檢視）」；預測先選線索；近起點 ≥3 筆時補一句判斷依據並標資料品質。<br>V1.2（2026-12-10）｜依 A 第 2 輪指令（D 實測 D-V1-01～03）：送出長度接近起始長度時改為中性提示＋確認並於結果表附註；移除等待秒數門檻；拖曳只認啟動的那一指（pointerId）。<br>V1.1（2026-12-10）｜依 A 第 1 輪修改指令與 B 規格 v0.1（unit2_content_v1.md）：三輪隨機施測、有號平均與 0% 基準線、固定條件、「開始蒐證」鎖定、三層提示、預測與判定規則對齊 B、文案集中於常數區。<br>
-  V1.0：首版（學生自選條件、區塊式施測、絕對值平均）。</p>
+  <p class="small">版本紀錄請見網站「迭代紀錄」頁。<br>V2.5.2（2026-12-10）｜移除頁尾舊版紀錄，只改文字。</p>
 </details>
 </div>
 
