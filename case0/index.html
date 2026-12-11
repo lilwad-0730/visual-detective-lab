@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>單元1｜案發現場：你的眼睛可靠嗎？（V1.5）</title>
+<title>單元1｜案發現場：你的眼睛可靠嗎？（V1.7）</title>
 <style>
 :root{--bg:#12161f;--panel:#1b2130;--panel2:#232b3e;--ink:#eef1f7;--mute:#9aa6bf;--a:#5ab0ff;--ok:#5fd39a;--warn:#ffd25a;--bad:#ff7a7a;--line:#33405c;--r:14px}
 *{box-sizing:border-box}
@@ -53,6 +53,89 @@ canvas.fig{display:block;width:100%;height:auto;border-radius:12px;border:2px so
 @media (max-width:600px){body{font-size:16px}.card{padding:13px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<style id="u1-skin">
+/* V1.6 外觀層（C，T-C20）：套用網站 colour-chapters＋案卷檔案夾；立體效果只用在場景、外框與轉場。
+   作答與比較用的刺激圖（canvas.fig）永遠維持平面、正視：本層不對 canvas.fig 和它的外層卡片加任何 transform。 */
+:root{--bg:#0e1320;--panel:#161d33;--panel2:#1d2642;--a:#9fb4ff;--line:#2e3a5e;--paper:#f2f4f8;--yellow:#ffd23f;--cyan:#3ee6e0;--pink:#ff5c8a;--green:#5cf29a;--ease:cubic-bezier(.2,.7,.1,1)}
+html,body{background:var(--bg)}
+body{background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:48px 48px;overflow-x:hidden}
+.wrap{max-width:980px}
+h1{font-weight:900;letter-spacing:-.03em;line-height:1;font-size:clamp(2.4rem,7vw,4.6rem)}
+h2{font-weight:900;letter-spacing:-.01em;font-size:1.35rem}
+.badge{font-weight:900;background:#ffffff12;border-color:#ffffff2a;color:#dfe5f3}
+/* 進度列：案卷索引標籤 */
+.steps{gap:4px;align-items:flex-end;border-bottom:3px solid var(--a);margin-bottom:22px}
+.steps li{border-radius:10px 10px 0 0;border-bottom:0;background:#141b30;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 100%,0 100%);padding:8px 10px}
+.steps li.cur{background:var(--a);color:#0e1320;font-weight:900;padding-top:12px}
+.steps li.done{color:var(--green)}
+/* 卡片：檔案夾頁籤＋後方疊紙（用陰影做，不用 transform） */
+.card{position:relative;margin-top:44px;border-radius:0 12px 12px 12px;background:var(--panel);
+  box-shadow:10px 10px 0 -2px #1f2a4a,20px 20px 0 -4px #172038,0 30px 50px -30px #000}
+.card::before{position:absolute;bottom:100%;left:0;height:32px;padding:6px 20px 0 16px;background:var(--panel);color:var(--a);font-weight:900;font-size:.88rem;white-space:nowrap;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 100%,0 100%);content:none}
+#s0::before{content:"檔案 00｜委託" / ""}#s1::before{content:"前測" / ""}#s2::before{content:"偵探守則" / ""}#s4::before{content:"觀察紀錄" / ""}
+#ch-len::before{content:"檔案 01" / ""}#ch-gray::before{content:"檔案 02" / ""}#ch-size::before{content:"檔案 03" / ""}
+details.card::before{content:none}
+.card.sub{margin-top:30px;box-shadow:none}
+button.primary{background:var(--yellow);border-color:var(--yellow);color:#0e1320;font-weight:900;border-radius:0;
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%,0 10px);transition:transform .2s var(--ease)}
+button.primary:not(:disabled):hover{transform:translateY(-2px)}
+.opt:has(input:checked){border-color:var(--a);background:#1b2850}
+.fb.q2{border-color:var(--cyan)}.fb.q2 b{color:var(--cyan)}
+.readout{border-left:4px solid var(--a)}
+/* 刺激圖外框：只讓外框有厚度感，圖本身不動 */
+.figwrap{position:relative;padding:10px;background:#0b1020;border-radius:14px;box-shadow:inset 0 0 0 1px #ffffff14,0 18px 30px -20px #000}
+.figwrap::after{content:"";position:absolute;left:18px;right:18px;bottom:-8px;height:8px;background:#0a0e1a;border-radius:0 0 10px 10px;z-index:-1}
+/* V1.7：切換條件時只在外框（亮框）與頁籤（小標籤）做動畫；刺激圖與它的所有外層都不加 transform，也不蓋任何東西 */
+.figwrap.pulse{animation:framePulse .6s ease}
+@keyframes framePulse{0%,100%{box-shadow:inset 0 0 0 1px #ffffff14,0 18px 30px -20px #000}35%{box-shadow:inset 0 0 0 5px var(--yellow),0 18px 30px -20px #000}}
+.layerTag{position:absolute;bottom:100%;right:14px;height:28px;padding:0 12px;display:flex;align-items:center;background:var(--yellow);color:#0e1320;font-weight:900;font-size:.82rem;
+  border-radius:8px 8px 0 0;pointer-events:none;transform-origin:50% 100%;animation:tagFlip .9s var(--ease) forwards}
+@keyframes tagFlip{0%{transform:perspective(500px) rotateX(85deg);opacity:0}25%{transform:perspective(500px) rotateX(0deg);opacity:1}75%{opacity:1}100%{transform:perspective(500px) rotateX(0deg);opacity:0}}
+/* 卡片進場：沒有刺激圖的卡片整張翻起；有刺激圖的卡片只翻頁籤 */
+.flipin{animation:flipIn .7s var(--ease)}
+@keyframes flipIn{from{transform:perspective(1200px) rotateX(-65deg);transform-origin:50% 0;opacity:0}to{transform:none;opacity:1}}
+.tabin::before{transform-origin:50% 100%;animation:tabIn .6s var(--ease)}
+@keyframes tabIn{from{transform:perspective(600px) rotateX(-90deg);opacity:0}to{transform:none;opacity:1}}
+/* V1.7：挑戰三比較完才出現的鐵軌觀察 */
+.railNote{margin-top:10px;padding:10px 12px;border-radius:10px;background:#ffd23f14;border-left:4px solid var(--yellow);color:#e9edf6}
+.railNote b{color:var(--yellow)}
+
+/* 開場：可拖動的立體案發現場模型 */
+.scene{position:relative;margin:6px 0 8px;display:grid;grid-template-columns:1.4fr .6fr;gap:16px;align-items:center}
+.stage3d{perspective:1200px;overflow:clip;padding:14px;margin:-14px}   /* V1.7：封條與傾斜都留在這一圈裡，不撐寬頁面 */
+.sbox{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s linear;
+  background:#0b1020;padding:10px;border-radius:14px;box-shadow:0 0 0 1px #ffffff1c,0 40px 60px -30px #000c,0 14px 0 -6px var(--a)}
+.sbox::before{content:"";position:absolute;inset:0;border-radius:14px;background:#1c2644;transform:translateZ(-24px) translate(12px,12px);z-index:-1}
+.sbox .tape{position:absolute;left:-6px;right:-6px;top:18px;height:26px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 22px,#0e1320 22px 34px);
+  transform:translateZ(40px) rotate(-2.5deg);box-shadow:0 8px 14px -6px #000;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.sbox .tape b{background:var(--yellow);color:#0e1320;padding:0 10px;font-size:.8rem;letter-spacing:.2em}
+#scene{display:block;width:100%;height:auto;border-radius:10px;cursor:grab;touch-action:pan-y;transform:translateZ(14px)}
+#scene:active{cursor:grabbing}
+#scene:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.sctrl label{display:flex;justify-content:space-between;font-weight:900;font-size:.95rem;margin-top:8px}
+.sctrl label b{color:var(--a);font-variant-numeric:tabular-nums}
+.sctrl input[type=range]{width:100%;height:34px;accent-color:var(--a);touch-action:pan-y}
+.sctrl p{font-size:.92rem;color:#c3cbdc;margin:.4em 0}
+.sctrl button{width:100%;margin-top:8px}
+.gyroNote{font-size:.88rem;color:var(--warn)}
+@media (max-width:760px){.scene{grid-template-columns:1fr}}
+/* 結案：檔案夾闔上＋結案章 */
+.closer{display:flex;align-items:center;gap:18px;margin:6px 0 4px;perspective:900px}
+.fold3d{position:relative;width:110px;height:78px;transform-style:preserve-3d}
+.fold3d i{position:absolute;inset:0;border-radius:4px 10px 4px 4px;background:#c99a3b}
+.fold3d::before{content:"";position:absolute;left:0;top:-10px;width:44px;height:12px;background:#c99a3b;border-radius:4px 4px 0 0}
+.fold3d i.flap::after{content:"單元 1";position:absolute;left:10px;bottom:8px;font-size:.75rem;font-weight:900;color:#5a3f0e}
+.fold3d i.paper{inset:6px 8px 10px;background:#f2f4f8;border-radius:2px}
+.fold3d i.flap{background:#e2b552;transform-origin:50% 100%;transform:rotateX(0deg);box-shadow:0 -4px 8px #0004}
+.closing .fold3d i.flap{animation:flapClose .8s var(--ease) .1s both}
+@keyframes flapClose{from{transform:rotateX(-110deg)}to{transform:rotateX(0)}}
+.stamp3d{padding:8px 16px;border:4px solid var(--pink);color:var(--pink);font-weight:900;font-size:1.35rem;letter-spacing:.15em;background:#ffffff0d;transform:rotate(-10deg)}
+.closing .stamp3d{animation:stampDrop .7s var(--ease) .7s both}
+@keyframes stampDrop{from{opacity:0;transform:translateZ(240px) rotate(-30deg) scale(1.6)}to{opacity:1;transform:rotate(-10deg)}}
+@media (prefers-reduced-motion:reduce){.sbox{transform:none}.layerTag{display:none}.figwrap.pulse,.flipin,.tabin::before{animation:none!important}}
+.vdl-still .sbox{transform:none}.vdl-still .layerTag{display:none}.vdl-still .figwrap.pulse,.vdl-still .flipin,.vdl-still .tabin::before,.vdl-still .closing .fold3d i.flap,.vdl-still .closing .stamp3d{animation:none!important}
+</style>
 </head>
 <body><!-- VDL 共用導覽列 v2.1（C，T-C18）：樣式全部以 #vdl-nav 為範圍，不影響頁面本體 --><style id="vdl-nav-css">html{scroll-padding-top:72px}
 #vdl-nav{position:sticky;top:0;z-index:1000;display:block;margin:0;padding:0;color:#f5f6fa;text-align:left;letter-spacing:0;
@@ -99,7 +182,7 @@ canvas.fig{display:block;width:100%;height:auto;border-radius:12px;border:2px so
   #vdl-nav .vdl-btn{padding:8px 10px;font-size:14px;gap:6px}
 }
 @media (prefers-reduced-motion:reduce){#vdl-nav *{transition:none!important}}
-.vdl-still #vdl-nav *{transition:none!important}</style><header id="vdl-nav" style="--vac:#9fb4ff"><div class="vdl-bar"><a class="vdl-brand" href=".././"><svg class="vdl-logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6.5 13q6.5-7 13 0q-6.5 7-13 0z" fill="var(--vac)"/><circle cx="13" cy="13" r="2.4" fill="#0b0f1a"/><path d="M20.5 20.5l8 8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><span>視知覺偵探實驗室</span></a><button type="button" class="vdl-btn vdl-menu" aria-expanded="false" aria-controls="vdl-links"><span class="vdl-burger" aria-hidden="true"><i></i><i></i><i></i></span>選單</button><nav id="vdl-links" class="vdl-links" aria-label="網站導覽"><a href=".././" style="--vc:#f5f6fa">首頁</a><a href="../case0/" style="--vc:#9fb4ff" aria-current="page">案發現場</a><a href="../case1/" style="--vc:#ffd23f">第一案 線條</a><a href="../case2/" style="--vc:#3ee6e0">第二案 光影</a><a href="../case3/" style="--vc:#ff5c8a">第三案 距離</a><a href="../log/" style="--vc:#5cf29a">迭代紀錄</a></nav></div><div class="vdl-prog" aria-hidden="true"><i></i></div></header><script>(function(){
+.vdl-still #vdl-nav *{transition:none!important}</style><header id="vdl-nav" style="--vac:#9fb4ff"><div class="vdl-bar"><a class="vdl-brand" href=".././"><svg class="vdl-logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6.5 13q6.5-7 13 0q-6.5 7-13 0z" fill="var(--vac)"/><circle cx="13" cy="13" r="2.4" fill="#0b0f1a"/><path d="M20.5 20.5l8 8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><span>視知覺偵探實驗室</span></a><button type="button" class="vdl-btn vdl-menu" aria-expanded="false" aria-controls="vdl-links"><span class="vdl-burger" aria-hidden="true"><i></i><i></i><i></i></span>選單</button><nav id="vdl-links" class="vdl-links" aria-label="網站導覽"><a href=".././" style="--vc:#f5f6fa">首頁</a><a href="../case0/" style="--vc:#9fb4ff" aria-current="page">案發現場</a><a href="../case1/" style="--vc:#ffd23f">第一案 線條</a><a href="../case2/" style="--vc:#3ee6e0">第二案 光影</a><a href="../case3/" style="--vc:#ff5c8a">第三案 距離</a><a href="../log/" style="--vc:#5cf29a">迭代紀錄</a></nav><button type="button" class="vdl-btn vdl-motion" aria-pressed="false">關閉動畫</button></div><div class="vdl-prog" aria-hidden="true"><i></i></div></header><script>(function(){
   var nav=document.getElementById('vdl-nav');if(!nav)return;
   var links=nav.querySelector('.vdl-links'),menu=nav.querySelector('.vdl-menu'),mb=nav.querySelector('.vdl-motion'),bar=nav.querySelector('.vdl-prog i');
   function setOpen(v){links.classList.toggle('vdl-open',v);menu.setAttribute('aria-expanded',v?'true':'false');}
@@ -127,8 +210,22 @@ canvas.fig{display:block;width:100%;height:auto;border-radius:12px;border:2px so
 <div class="wrap">
 <header>
   <h1>案發現場：<br>你的眼睛可靠嗎？</h1>
-  <span class="badge">單元 1｜V1.5</span><span class="badge">預估 8 分鐘</span>
+  <span class="badge">單元 1｜V1.7</span><span class="badge">預估 8 分鐘</span>
 </header>
+<!-- V1.6：開場立體案發現場模型（場景，不是作答用的圖）；V1.7：說明改成找標示錐 -->
+<div class="scene" aria-label="案發現場模型">
+  <div class="stage3d"><div class="sbox" id="sbox">
+    <canvas id="scene" width="760" height="330" tabindex="0" role="img" aria-label="案發現場模型：鐵軌往遠處延伸，旁邊有編號 1、2、3 的標示錐。可拖動、用方向鍵或右邊的滑桿改變視角"></canvas>
+    <div class="tape" aria-hidden="true"><b>案發現場</b></div>
+  </div></div>
+  <div class="sctrl">
+    <p>拖動模型、按方向鍵，或拉滑桿換個角度看現場，找出編號 1、2、3 的三個標示錐。</p>
+    <label for="sYaw">左右<b id="sYawV">0°</b></label><input id="sYaw" type="range" min="-30" max="30" step="1" value="0">
+    <label for="sH">高低<b id="sHV">1.6 公尺</b></label><input id="sH" type="range" min="6" max="40" step="1" value="16">
+    <button type="button" id="sGyro" hidden>開啟傾斜感應</button>
+    <p class="gyroNote" id="sGyroNote" hidden></p>
+  </div>
+</div>
 <ol class="steps" id="steps" aria-label="進度"></ol>
 
 <!-- 0 引言 -->
@@ -177,6 +274,7 @@ canvas.fig{display:block;width:100%;height:auto;border-radius:12px;border:2px so
   <div class="msg" id="m4"></div>
   <div class="rowb"><button class="primary" id="submitRecheck">完成單元 1</button></div>
   <div id="doneBox" hidden>
+    <div class="closer" aria-hidden="true"><div class="fold3d"><i></i><i class="paper"></i><i class="flap"></i></div><span class="stamp3d">結案</span></div>
     <div class="fb good"><b>單元 1 完成：觀察紀錄和前測已記錄</b>你的觀察已收錄，老師會再看你寫的內容。下一站：第一案「線條的陷阱」。你會設計自己的實驗，查出哪些條件讓大腦更容易被騙。</div>
     <div id="finalSummary" class="small"></div>
   </div>
@@ -186,7 +284,7 @@ canvas.fig{display:block;width:100%;height:auto;border-radius:12px;border:2px so
   <summary>版本資訊、資料說明與重新開始</summary>
   <p class="small">作答會存在這台裝置的瀏覽器裡。已送出的作答會保留；還沒送出的選擇，重新整理後會清空。要整個重來（例如換一位同學使用這台裝置），請按下面的按鈕。</p>
   <div class="rowb"><button id="resetAll">重新開始（清除這台裝置上的單元 1 紀錄）</button></div>
-  <p class="small">版本紀錄請見網站「迭代紀錄」頁。<br>V1.5（2026-12-10）｜依 D 回歸 T-D10：重新整理後三道挑戰的條件開關維持原狀態；說明哪些作答會保留；完成卡加收錄說明。</p>
+  <p class="small">版本紀錄請見網站「迭代紀錄」頁。<br>V1.7（2026-12-11）｜只改外觀：切換條件與卡片進場的動畫移到外框和頁籤，刺激圖不再被蓋住或變形；關閉動畫時立即停止所有特效；傾斜感應改成按鈕開啟；開場說明改成找標示錐，鐵軌的觀察移到挑戰三之後。<br>V1.6（2026-12-11）｜只改外觀與動畫：開場立體案發現場模型、檔案卡外框、條件切換的圖層轉場、結案章；學習流程、題目、圖形與紀錄格式不變。</p>
 </details>
 </div>
 
@@ -318,10 +416,11 @@ var W=640,H=300;
 function setup(cv){var dpr=Math.min(window.devicePixelRatio||1,3);cv.width=W*dpr;cv.height=H*dpr;var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);return c;}
 function ease(t){return 1-Math.pow(1-t,3);}
 function animate(ms,fn,done){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){fn(1);done&&done();return;}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('vdl-still')){fn(1);done&&done();return;}   // V1.6：也依網站的「關閉動畫」
   // 畫面更新被節流時（背景分頁、省電模式），計時器保證動畫在 ms 後一定收尾，工具結果不會卡住
-  var t0=performance.now(),fin=false;function end(){if(fin)return;fin=true;fn(1);done&&done();}
-  (function f(now){if(fin)return;var t=Math.min(1,(now-t0)/ms);if(t<1){fn(ease(t));requestAnimationFrame(f);}else end();})(t0);
+  var t0=performance.now(),fin=false;   // V1.7：中途關閉動畫就直接跳到最後畫面
+  function end(){if(fin)return;fin=true;fn(1);done&&done();}
+  (function f(now){if(fin)return;if(document.documentElement.classList.contains('vdl-still')||matchMedia('(prefers-reduced-motion: reduce)').matches){end();return;}var t=Math.min(1,(now-t0)/ms);if(t<1){fn(ease(t));requestAnimationFrame(f);}else end();})(t0);
   setTimeout(end,ms+80);
 }
 var GRAY=128;
@@ -458,6 +557,118 @@ $('resetAll').onclick=function(){
 };
 
 render();
+})();
+</script>
+<script>
+/* ================= V1.6 外觀層（C，T-C20；V1.7 T-C21 修改）：只加場景、外框與轉場，不碰學習流程與紀錄 ================= */
+(function(){
+'use strict';
+var root=document.documentElement,mq=matchMedia('(prefers-reduced-motion: reduce)');
+function calm(){return mq.matches||root.classList.contains('vdl-still');}
+function $(id){return document.getElementById(id);}
+
+/* 1｜立體案發現場模型：相機繞著鐵軌中段轉，拖動／方向鍵／滑桿／陀螺儀改視角 */
+var cv=$('scene'),W=760,H=330,dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;
+var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+var yaw=0,camH=1.6,TZ=14,R=14,sY=$('sYaw'),sH=$('sH');
+var CONES=[[1.9,6,'1'],[-1.9,13,'2'],[1.9,22,'3']];
+function view(){var a=yaw*Math.PI/180,cam=[-R*Math.sin(a),camH,TZ-R*Math.cos(a)],b=Math.atan2(camH,R),F=W*.95,cb=Math.cos(b),sb=Math.sin(b),ca=Math.cos(a),sa=Math.sin(a);
+  return function(p){var vx=p[0]-cam[0],vy=p[1]-cam[1],vz=p[2]-cam[2],x=vx*ca-vz*sa,z0=vx*sa+vz*ca,y=vy*cb+z0*sb,z=-vy*sb+z0*cb;
+    return z<.25?null:[W/2+F*x/z,H*.4-F*y/z,z];};}
+function quad(P,pts,col){var q=pts.map(P);if(q.some(function(v){return !v;}))return;c.beginPath();c.moveTo(q[0][0],q[0][1]);for(var i=1;i<q.length;i++)c.lineTo(q[i][0],q[i][1]);c.closePath();c.fillStyle=col;c.fill();}
+function draw(){
+  var P=view(),b=Math.atan2(camH,R),hy=H*.4-W*.95*Math.tan(b);
+  var sky=c.createLinearGradient(0,0,0,Math.max(1,hy));sky.addColorStop(0,'#1b2750');sky.addColorStop(1,'#4b5f96');c.fillStyle=sky;c.fillRect(0,0,W,H);
+  var gr=c.createLinearGradient(0,hy,0,H);gr.addColorStop(0,'#2a3350');gr.addColorStop(1,'#151b2e');c.fillStyle=gr;c.fillRect(0,hy,W,H-hy);
+  var z;for(z=90;z>0;z-=3)quad(P,[[-1.7,0,z],[1.7,0,z],[1.7,0,z+3],[-1.7,0,z+3]],'#3a4058');          // 碎石道床
+  for(z=88;z>=0;z-=1.1)quad(P,[[-1.25,.01,z],[1.25,.01,z],[1.25,.01,z+.24],[-1.25,.01,z+.24]],'#7a5634'); // 枕木
+  c.strokeStyle='#dfe5f3';c.lineCap='round';
+  [-.72,.72].forEach(function(x){for(var k=90;k>0;k-=1){var a=P([x,.08,k]),bb=P([x,.08,k+1]);if(!a||!bb)continue;c.lineWidth=Math.max(.6,W*.95*.07/a[2]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(bb[0],bb[1]);c.stroke();}});
+  CONES.slice().sort(function(m,n){return n[1]-m[1];}).forEach(function(k){
+    var tp=P([k[0],.78,k[1]]),l=P([k[0]-.3,0,k[1]]),r=P([k[0]+.3,0,k[1]]);if(!tp||!l||!r)return;
+    c.fillStyle='#ffd23f';c.beginPath();c.moveTo(tp[0],tp[1]);c.lineTo(r[0],r[1]);c.lineTo(l[0],l[1]);c.closePath();c.fill();
+    c.strokeStyle='#0e1320';c.lineWidth=1;c.stroke();
+    var fs=Math.max(9,(l[1]-tp[1])*.42);c.fillStyle='#0e1320';c.font='900 '+fs+'px "Noto Sans TC",sans-serif';c.textAlign='center';c.textBaseline='middle';
+    c.fillText(k[2],(l[0]+r[0]+tp[0])/3,(l[1]*2+tp[1])/3+fs*.1);});
+  $('sYawV').textContent=Math.round(yaw)+'°';$('sHV').textContent=camH.toFixed(1)+' 公尺';
+  cv.setAttribute('aria-label','案發現場模型：鐵軌往遠處延伸，旁邊有編號 1、2、3 的標示錐。目前視角：左右 '+Math.round(yaw)+' 度、相機高 '+camH.toFixed(1)+' 公尺。可拖動、用方向鍵或右邊的滑桿改變視角');
+}
+function setView(y,h,fromSlider){yaw=Math.max(-30,Math.min(30,y));camH=Math.max(.6,Math.min(4,h));if(!fromSlider){sY.value=Math.round(yaw);sH.value=Math.round(camH*10);}draw();}
+sY.addEventListener('input',function(){setView(+sY.value,camH,true);});
+sH.addEventListener('input',function(){setView(yaw,+sH.value/10,true);});
+var drag=null;
+cv.addEventListener('pointerdown',function(e){if(drag)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,y0:yaw,h0:camH};try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+cv.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;setView(drag.y0+(e.clientX-drag.x)*.15,drag.h0-(e.clientY-drag.y)*.012);});
+function end(e){if(drag&&e.pointerId===drag.id)drag=null;}
+['pointerup','pointercancel','lostpointercapture'].forEach(function(t){cv.addEventListener(t,end);});
+cv.addEventListener('keydown',function(e){var k={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,.2],ArrowDown:[0,-.2]}[e.key];if(k){e.preventDefault();setView(yaw+k[0],camH+k[1]);}});
+/* 外框隨滑鼠傾斜（只有外框；模型內容由程式重畫，不靠 CSS 變形量任何東西） */
+var sbox=$('sbox'),scene=document.querySelector('.scene');
+scene.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'||calm()||drag)return;var r=scene.getBoundingClientRect();
+  sbox.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*10).toFixed(1)+'deg');sbox.style.setProperty('--rx',((.5-(e.clientY-r.top)/r.height)*8).toFixed(1)+'deg');});
+scene.addEventListener('pointerleave',function(){sbox.style.removeProperty('--rx');sbox.style.removeProperty('--ry');});
+/* 陀螺儀（V1.7）：所有觸控裝置都要先按按鈕才開始接收傾斜；網站關閉動畫或系統減少動態時不接收 */
+var DOE=window.DeviceOrientationEvent,coarse=matchMedia('(pointer: coarse)').matches,gb=$('sGyro'),gn=$('sGyroNote'),tiltOn=false,tiltNo=false;
+function onTilt(e){if(calm()){stopTilt();return;}if(e.gamma==null)return;setView(Math.max(-30,Math.min(30,e.gamma)),Math.max(.6,Math.min(4,1.6+(45-e.beta)/20)));}
+function stopTilt(){if(tiltOn){removeEventListener('deviceorientation',onTilt);tiltOn=false;}}
+function startTilt(){if(calm())return;addEventListener('deviceorientation',onTilt);tiltOn=true;gb.hidden=true;gn.hidden=false;gn.textContent='傾斜感應已開啟；關閉動畫時會自動停止。';}
+function fallback(t){tiltNo=true;gb.hidden=true;gn.hidden=false;gn.textContent=t;}
+function syncTilt(){if(!(DOE&&coarse)||tiltNo)return;
+  if(calm()){var was=tiltOn;stopTilt();gb.hidden=true;gn.hidden=!was;if(was)gn.textContent='動畫已關閉，傾斜感應也停止了；可以用拖動或滑桿換角度。';}
+  else if(!tiltOn){gb.hidden=false;gn.hidden=true;}}
+if(DOE&&coarse){
+  gb.addEventListener('click',function(){if(calm())return;
+    if(typeof DOE.requestPermission==='function'){DOE.requestPermission().then(function(st){if(st==='granted')startTilt();else fallback('沒有開啟傾斜感應，可以用拖動或滑桿換角度。');})
+      .catch(function(){fallback('這台裝置不能開啟傾斜感應，可以用拖動或滑桿換角度。');});}
+    else startTilt();});
+  syncTilt();
+}
+draw();
+
+/* 2｜刺激圖外框：canvas.fig 只是被移進外框，本身不加任何變形 */
+document.querySelectorAll('canvas.fig').forEach(function(f){var w=document.createElement('div');w.className='figwrap';f.parentNode.insertBefore(w,f);w.appendChild(f);});
+
+/* 3｜切換條件（V1.7）：刺激圖立刻畫成新狀態；動畫只在外框亮一下、頁籤旁翻出小標籤，不蓋住圖 */
+var fxT={};
+document.querySelectorAll('#challenges .card').forEach(function(card){
+  card.addEventListener('click',function(e){
+    var b=e.target.closest('.togBtn');if(!b||calm())return;
+    var wrap=card.querySelector('.figwrap'),on=b.getAttribute('aria-pressed')==='true';   // 這時題目程式已經切換完成
+    clearTimeout(fxT[card.id]);card.querySelectorAll('.layerTag').forEach(function(x){x.remove();});
+    var tag=document.createElement('span');tag.className='layerTag';tag.setAttribute('aria-hidden','true');tag.textContent=on?'抽掉一層':'放回一層';card.appendChild(tag);
+    wrap.classList.remove('pulse');void wrap.offsetWidth;wrap.classList.add('pulse');
+    fxT[card.id]=setTimeout(function(){tag.remove();wrap.classList.remove('pulse');delete fxT[card.id];},950);
+  });
+});
+
+/* 4｜卡片進場：沒有刺激圖的卡片整張翻起；有刺激圖的卡片只翻頁籤。動畫結束後移除 class，不留 transform */
+function play(el,cls){if(calm())return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);
+  el.addEventListener('animationend',function f(){el.classList.remove(cls);el.removeEventListener('animationend',f);});}
+var mo=new MutationObserver(function(ms){ms.forEach(function(m){var el=m.target;if(m.attributeName==='hidden'&&!el.hidden){
+  if(el.id==='doneBox'){if(!calm())el.querySelector('.closer').classList.add('closing');}
+  else if(el.classList.contains('card'))play(el,el.querySelector('canvas,svg,img')?'tabin':'flipin');}});});
+document.querySelectorAll('section.card,#challenges .card,#doneBox').forEach(function(el){mo.observe(el,{attributes:true,attributeFilter:['hidden']});});
+
+/* 5｜挑戰三打開工具、也切換過之後，才出現鐵軌的觀察 */
+var sz=$('ch-size'),szMsg=sz&&sz.querySelector('.msg');
+function railNote(){if(!szMsg||!szMsg.classList.contains('ok')||sz.querySelector('.railNote'))return;
+  var n=document.createElement('p');n.className='railNote';
+  n.innerHTML='<b>回頭看開場的模型</b>　畫面上兩條鐵軌看起來逐漸靠近，上方就顯得比較遠。剛才並排比過，兩個箱子在畫面上一樣大，放在上方的那個卻看起來比較大。';
+  sz.querySelector('.fbArea').insertAdjacentElement('afterend',n);}
+if(szMsg){new MutationObserver(railNote).observe(szMsg,{attributes:true,attributeFilter:['class']});railNote();}
+
+/* 6｜動畫設定一改變（網站「關閉動畫」或系統減少動態）：立刻收掉所有特效，停在最後畫面 */
+function settle(){
+  Object.keys(fxT).forEach(function(k){clearTimeout(fxT[k]);delete fxT[k];});
+  document.querySelectorAll('.layerTag').forEach(function(x){x.remove();});
+  document.querySelectorAll('.figwrap.pulse').forEach(function(x){x.classList.remove('pulse');});
+  document.querySelectorAll('.flipin,.tabin').forEach(function(x){x.classList.remove('flipin','tabin');});
+  document.querySelectorAll('.closer.closing').forEach(function(x){x.classList.remove('closing');});   // 沒有 closing 時就是闔上＋蓋章的最後樣子
+  sbox.style.removeProperty('--rx');sbox.style.removeProperty('--ry');
+}
+function onMotion(){if(calm())settle();else{sbox.style.removeProperty('--rx');sbox.style.removeProperty('--ry');}syncTilt();}
+document.addEventListener('vdl-motion',onMotion);
+if(mq.addEventListener)mq.addEventListener('change',onMotion);else if(mq.addListener)mq.addListener(onMotion);
 })();
 </script>
 </body>
