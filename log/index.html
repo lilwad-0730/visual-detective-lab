@@ -35,7 +35,7 @@ h1,h2,h3{font-weight:900;letter-spacing:-.03em;line-height:1.02}
 .tl li.u2{margin-left:auto}
 .tl li::before{content:"";position:absolute;top:22px;width:16px;height:16px;background:var(--c);transform:rotate(45deg);box-shadow:0 0 0 5px var(--deep)}
 .tl li.u1::before{right:-44px}.tl li.u2::before{left:-44px}
-.u1{--c:#9fb4ff}.u2{--c:var(--yellow)}
+.u3{--c:var(--cyan)}.u4{--c:var(--pink)}.u1{--c:#9fb4ff}.u2{--c:var(--yellow)}
 .vc{position:relative;padding:16px 18px 16px;background:#141c33;border-top:6px solid var(--c);box-shadow:0 30px 40px -30px #000;transform-origin:50% 0;transition:transform .6s var(--ease),opacity .6s var(--ease)}
 .vc:hover{transform:translateY(-4px) rotateX(4deg)}
 .vc h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-size:24px}
@@ -60,7 +60,7 @@ footer a{color:inherit;font-weight:900}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.js .tl li .vc{opacity:1;transform:none}}
 .vdl-still *{transition:none!important}.vdl-still.js .tl li .vc{opacity:1;transform:none}
 </style>
-</head>
+<style>.bar .wrap{flex-wrap:wrap}</style></head>
 <body>
 <!-- VDL 共用導覽列 v2.1（C，T-C18）：樣式全部以 #vdl-nav 為範圍，不影響頁面本體 --><style id="vdl-nav-css">html{scroll-padding-top:72px}
 #vdl-nav{position:sticky;top:0;z-index:1000;display:block;margin:0;padding:0;color:#f5f6fa;text-align:left;letter-spacing:0;
@@ -137,17 +137,17 @@ footer a{color:inherit;font-weight:900}
     <h1 id="h1">迭代紀錄</h1>
     <p>翻開試玩紀錄，看看團隊怎麼調整操作與畫面回饋，以及下一輪試玩看到了什麼。</p>
     <p class="sub">卡片上的 12/10、12/11 是 2026 年的版本交接日期。「團隊試跑」是團隊測試的結果，不是學生的學習表現。同一天的跨單元順序只供閱讀。</p>
-    <div class="count" aria-live="polite"><div><b id="nAll">0</b><small>目前顯示的版本</small></div><div><b>2</b><small>已開放的互動教材</small></div></div>
+    <div class="count" aria-live="polite"><div><b id="nAll">0</b><small>目前顯示的版本</small></div><div><b>4</b><small>已開放的互動教材</small></div></div>
   </div>
 </header>
 <div class="bar"><div class="wrap" role="group" aria-label="篩選版本">
   <span>看哪個單元：</span>
   <button type="button" data-f="all" aria-pressed="true">全部</button>
   <button type="button" data-f="u1" aria-pressed="false">單元 1 案發現場</button>
-  <button type="button" data-f="u2" aria-pressed="false">單元 2 線條的陷阱</button>
+  <button type="button" data-f="u2" aria-pressed="false">單元 2 線條的陷阱</button><button type="button" data-f="u3" aria-pressed="false">單元 3 光影的陷阱</button><button type="button" data-f="u4" aria-pressed="false">單元 4 距離的陷阱</button>
 </div></div>
 <main class="tl"><div class="wrap">
-  <ol id="tl">
+  <ol id="tl"><li class="u4"><div class="vc"><h3>V1.0<small>單元 4・12/22</small></h3><p>加入兩組距離比較、重拍活動、提示卡、自評與後測。</p><p class="tr"><b>團隊試跑</b>以模擬設定走完無照片流程，檢查沒有前測時的結果。</p></div></li><li class="u3"><div class="vc"><h3>V1.0<small>單元 3・12/22</small></h3><p>棋盤加入操作清單、即時回饋與觀察紀錄。</p><p class="tr"><b>團隊試跑</b>切換陰影，核對兩格色值與重整後的紀錄。</p></div></li>
     <li class="u2"><div class="vc"><h3>V1.0<small>單元 2・12/10</small></h3><p>基準版：拖動線段測量，量滿 9 筆後才看偏差。</p><p class="tr"><b>團隊試跑</b>團隊以測試資料完成九筆後看到偏差；連點送出只記一筆。另發現敷衍文字仍可讓流程繼續。</p></div></li>
     <li class="u1"><div class="vc"><h3>V1.0<small>單元 1・12/10</small></h3><p>三道目擊挑戰與 5 題前測；「其他同學的選擇」標為測試資料。</p><p class="tr"><b>團隊試跑</b>前端試跑中，漏選前測信心度會顯示缺項；填完只顯示已記錄。三道挑戰旁的同學比例已標為測試資料。</p></div></li>
     <li class="u2"><div class="vc"><h3>V1.1<small>單元 2・12/10</small></h3><p>三輪隨機順序測量；平均改成有正負號，看得出偏差方向；只有 A 線帶箭翼。</p><p class="tr"><b>團隊試跑</b>前端試跑三輪，每輪各出現一次三種條件，九筆後可查看有 0% 線的圖。測試資料的 +10%、−10%、0% 有號平均為 0%。</p></div></li>

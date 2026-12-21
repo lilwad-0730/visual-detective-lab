@@ -7,8 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
+
+
+
 <style>
-/* case3 v2.2（C，T-C19：D-SV21-02）；v2.1（C，T-C18：D-SV2-05，B T-B14）；v2（T-C17）：單元 4 預告互動。完整教材準備中 */
+/* case3 v2.2（C，T-C19：D-SV21-02）；v2.1（C，T-C18：D-SV2-05，B T-B14）；v2（T-C17）：單元 4 模擬實作。模擬實作 */
 :root{--navy:#0e1320;--deep:#0a0e19;--paper:#f2f4f8;--yellow:#ffd23f;--cyan:#3ee6e0;--pink:#ff5c8a;--green:#5cf29a;--ink:#0e1320;--light:#f5f6fa;
   --ch:var(--pink);--m:clamp(16px,3vw,40px);--ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;margin:0}
@@ -72,7 +75,69 @@ footer a{color:inherit;font-weight:900}
 .vdl-still *{transition:none!important;animation:none!important}
 .vdl-still .fold .bk{transform:rotateX(18deg) rotateY(-14deg) rotateZ(-3deg)}.vdl-still .steps li:hover{transform:none}
 </style>
-</head>
+<style>
+[hidden]{display:none!important}
+.file,.tabs{width:min(94%,980px);margin:32px auto;color:var(--ink);font-size:17px;line-height:1.8;overflow-wrap:anywhere}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;border-bottom:4px solid var(--ch);margin-bottom:0}
+.tabs a,.act{display:inline-block;padding:11px 16px;background:var(--yellow);color:var(--ink);border:2px solid var(--navy);font:inherit;font-weight:900;text-decoration:none;cursor:pointer;border-radius:6px}
+.tabs a{background:var(--ch);border-radius:8px 14px 0 0;flex:auto;text-align:center;padding:8px}
+.file{background:var(--paper);padding:clamp(15px,4vw,44px);box-shadow:0 5px #acb8ca,0 9px #465476;border-radius:4px 18px 4px 4px;margin-bottom:52px}
+.file h2,.file h3{font-size:clamp(22px,3vw,32px);line-height:1.4;color:var(--ink);margin:0 0 16px}
+.file p,.file button{margin:10px 0}
+.file fieldset,.file label,.file select,.file textarea,.file input,.pair>*{min-width:0;max-width:100%}
+.file fieldset{border:none;border-top:2px dashed #8793aa;margin:18px 0;padding:12px 0}
+.file legend{font-weight:900;padding-right:14px}
+.file label,.slip{display:block;background:white;border-left:5px solid #ced6e2;padding:10px;margin:6px 0;cursor:pointer}
+.file label:has(:checked),.slip{border-color:#14736b;background:#d5f6ef}
+.file input[type=radio]{width:19px;height:19px;accent-color:#08655e;vertical-align:middle}
+.file select,.file textarea,.file input[type=file]{display:block;width:100%;padding:10px;font:inherit;color:var(--ink);background:white;border:1px solid #718098}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pair img{width:100%;max-height:320px;object-fit:contain;background:#17203a}
+.file :focus-visible,.act:focus-visible,.tabs a:focus-visible{outline:3px solid #ff4077;outline-offset:2px}
+.file,.try,.cover,fieldset,#results{scroll-margin-top:100px}
+#track{padding:12px;background:var(--navy);color:white;border-left:6px solid var(--ch);margin:14px 0}
+#finish{border-top:10px solid var(--ch)}
+#store{color:white;text-align:center;padding:16px}
+@media(max-width:500px){.file{font-size:16px}.pair label{padding:4px;border:0}.tabs a{font-size:14px}}
+</style><style>
+.file h2:not(:first-child),.file h3:not(:first-child),#assessment h2,#assessment h3{margin-top:32px}
+.file p{margin:16px 0}
+.file .act,.cover .act{margin:20px 0 12px}
+.file a:not(.act){color:#125761;text-decoration-thickness:2px;text-underline-offset:4px;font-weight:900;display:inline-block;padding:8px 0}
+.file a:hover{text-decoration:underline}
+.sources{border-top:2px dashed #b4bdcc;margin-top:20px;padding-top:14px;font-size:16px}
+.sources a{margin-right:20px}
+.mission{margin:18px 0;padding:16px 18px;background:#1b2740;color:#fff;border-left:6px solid #697a98;border-radius:0 12px 12px 0;line-height:1.65;font-size:16px}
+.mission[aria-current]{border-color:var(--yellow);box-shadow:0 0 0 2px #dfb128}
+.mission[aria-current] strong{color:var(--yellow)}
+.mission strong{font-size:19px;display:block;color:var(--ch)}
+.mission p{margin:7px 0 0}
+.mission b{color:#9cefeb}
+.deck{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:18px 0 0}
+.deck button{background:#19253e;color:white;min-height:48px;cursor:pointer;font:inherit;font-weight:900;font-size:16px;border:2px solid #546686;border-radius:7px 7px 0 0;padding:4px}
+.deck button[aria-current]{background:var(--yellow);color:#101628}
+.deck button[aria-expanded=true]{border-color:var(--cyan);box-shadow:inset 0 -4px var(--cyan)}
+.deck button:focus-visible,.try .act:focus-visible{outline:3px solid var(--pink)}
+.deck+.mission,.try .mission{margin:5px 0 18px}
+#response,#notice{background:#24304b;color:white;padding:10px 14px;border-left:4px solid var(--ch);font-size:16px}
+#response{margin-top:12px}
+#track{font-size:16px;padding:6px 10px;margin:8px 0}
+#notice:empty{display:none}
+.try button.act:disabled{opacity:.65;cursor:default}
+.try .act{font-size:16px}
+.file .scale{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:6px}
+.file .scale label{padding:0;min-height:48px;display:flex;justify-content:center;align-items:center;font-weight:900;font-size:20px;border:2px solid #778499;border-radius:7px;position:relative}
+.scale input{position:absolute;opacity:0;inset:0;margin:0!important;width:100%!important;height:100%!important;cursor:pointer}
+.scale label:has(:checked){background:#0c545c;color:white;border-color:#0c545c}
+.scale label:focus-within{outline:3px solid #c71355;outline-offset:1px}
+.ends{display:flex;justify-content:space-between;font-size:15px}
+#exam fieldset{margin:10px 0 24px}
+#work details{background:#e2ebf2;margin:10px 0;border-left:4px solid #137679;padding:4px 12px}
+#work summary{font-weight:900}
+#work textarea{margin:8px 0}
+.try .in>*{min-width:0}
+@media(max-width:600px){.deck button{font-size:14px}.mission{font-size:15px;padding:12px}.try .in{gap:12px}.side{gap:8px}.tog{min-height:46px;padding:8px 12px}.try .act{padding:10px}.pick b{font-size:16px}.pick b s{width:16px;height:16px}}
+</style></head>
 <body>
 <!-- VDL 共用導覽列 v2.1（C，T-C18）：樣式全部以 #vdl-nav 為範圍，不影響頁面本體 --><style id="vdl-nav-css">html{scroll-padding-top:72px}
 #vdl-nav{position:sticky;top:0;z-index:1000;display:block;margin:0;padding:0;color:#f5f6fa;text-align:left;letter-spacing:0;
@@ -149,21 +214,22 @@ footer a{color:inherit;font-weight:900}
     <div>
       <div class="kick"><span>單元 4</span><span>17 分鐘</span></div>
       <h1 id="h1">第三案：<br>距離的陷阱</h1>
-      <p>一隻手怎麼捧得起遠方的塔？先在模擬畫面調整背景物件的距離，比較兩個位置下的大小和對齊。再用手機拍一張錯覺照，每次只改一個條件，對照重拍前後的變化。完成後做後測。</p>
+      <p>委託人帶來一張照片。照片裡，一隻手好像碰到遠方的塔頂。「我想拍出這種效果，手和塔要放在哪裡？」先在模擬相機裡改變塔的距離，看看它在畫面裡有多高、離指尖有多近。接著自己做兩張畫面，把前後放在一起比。</p><a class="act" href="#lesson">打開模擬相機 →</a>
     </div>
     <div class="fold" id="fold" aria-hidden="true"><div class="bk"><span class="tab">案卷 03</span>
       <div class="art"><svg viewBox="0 0 200 150"><rect width="200" height="96" fill="#bfe6ff"/><rect y="96" width="200" height="54" fill="#9fd39b"/>
         <g transform="rotate(4 120 96)"><rect x="112" y="40" width="16" height="56" fill="#f2efe6" stroke="#0e1320" stroke-width="1.5"/><path d="M112 52h16M112 64h16M112 76h16" stroke="#0e1320" stroke-width="1"/></g>
         <path d="M60 150C62 120 70 104 86 96l20-4c6 0 6 6 0 8l-14 4 18-2c6 0 6 7 0 8l-16 3" fill="#f3c9a8" stroke="#0e1320" stroke-width="2"/></svg></div>
-      <span class="stamp">完整教材準備中</span></div></div>
+      <span class="stamp">模擬實作</span></div></div>
   </div>
 </header>
 
-<main>
-<section class="try" aria-labelledby="try-h">
+<main><nav class="tabs" aria-label="案卷頁籤"><a href="#h1">01 引言</a><a href="#lesson">02 學習內容</a><a href="#lab">03 學習活動</a><a href="#assessment">04 學習評量</a></nav>
+ <section class="file" id="lesson"><h2>照片裡的遠近</h2><p><strong>深度線索</strong>是幫我們判斷遠近的畫面資訊。例如大小差、誰擋住了誰。實際同高、朝向相同的物件，從同一相機位置看，較近的一個通常在畫面上較大。</p><p><strong>投影高度</strong>是物件在相機畫面上占的高度。px（像素）是這裡的畫面單位。鏡頭設定不變時，把同一個物件放遠，它的投影通常會變小。物件太近而超出取景框時，「估計投影高度」仍包含完整物件，「看得到的高度」只算留在取景框裡的部分。</p><p><strong>強迫透視</strong>利用物件的遠近和相機位置，讓照片裡的大小或相對位置看起來出乎意料。例如近處的指尖與遠處的塔頂在照片裡重合，現場兩者仍相隔一段距離。拍攝時先固定手機的位置和鏡頭倍率，再只動一個物件的位置來比較。</p><div class="sources"><b>延伸閱讀（另開分頁）</b><br><a href="https://openstax.org/books/psychology-2e/pages/5-3-vision" target="_blank" rel="noopener">OpenStax《Psychology 2e》視覺與深度線索 ↗</a><a href="https://people.csail.mit.edu/fredo/comp-photo-book/02-fundamentals-02-pinhole-image-formation-and-linear-perspective.html" target="_blank" rel="noopener">MIT CSAIL 相機投影與線性透視 ↗</a></div><a class="act" href="#lab">開始操作 ↓</a></section>
+<section class="try" id="lab" aria-labelledby="try-h">
   <div class="wrap">
-    <h2 id="try-h">預告互動：<em>用指尖捏住塔頂</em></h2>
-    <span class="pre">這是預告小互動，完整教材準備中</span>
+    <h2 id="try-h">學習活動｜<em>用指尖捏住塔頂</em></h2>
+    <article class="mission" id="task0"><strong>1．記下兩組距離讀數（約 2 分鐘）　<span id="status0"></span></strong><p><b>操作　</b>把手離鏡頭固定在一個距離，例如 0.75 公尺。先選一個塔的距離，按「記錄設定 1」。只改「塔離鏡頭」，再按「記錄設定 2」。</p><p><b>觀察　</b>滑桿一動，畫面、塔與手的估計投影高度、指尖與塔頂的上下差距一起更新。哪一組的塔在畫面裡較高？哪一組的指尖與塔頂較接近？</p></article><div id="track" role="status"></div>
     <div class="in">
       <div class="view">
         <div class="cap"><span>相機拍到的畫面</span><span>模擬</span></div>
@@ -174,7 +240,7 @@ footer a{color:inherit;font-weight:900}
       <div class="side">
         <div class="ctrl"><label for="dT">塔離鏡頭<b id="dTv">250 公尺</b></label><input id="dT" type="range" min="100" max="1000" step="5" value="250"></div>
         <div class="ctrl"><label for="dH">手離鏡頭<b id="dHv">0.50 公尺</b></label><input id="dH" type="range" min="30" max="80" step="1" value="50"></div>
-        <div class="reads" aria-live="polite">
+        <div><small id="retake">重記設定 1 會清除設定 2。</small><br><button type="button" class="act" id="first" aria-describedby="retake">記錄設定 1</button> <button type="button" class="act" id="second">記錄設定 2</button><p id="notice" role="status"></p></div><div class="reads" aria-live="polite">
           <div><small>塔的估計投影高度</small><b id="hT">–</b></div>
           <div><small>手的估計投影高度</small><b id="hH">–</b></div>
           <div><small>塔在取景框裡看得到的高度</small><b id="vT">–</b></div>
@@ -188,17 +254,11 @@ footer a{color:inherit;font-weight:900}
   </div>
 </section>
 
-<section class="how" aria-labelledby="how-h">
-  <div class="wrap">
-    <h2 id="how-h">完整教材會怎麼玩</h2>
-    <ol class="steps">
-      <li><b>調整一個距離</b>只拉塔或手的距離滑桿，一次調一項。</li>
-      <li><b>立刻看變化</b>畫面上的大小和對齊同時更新。</li>
-      <li><b>拍一張再重拍</b>用手機拍錯覺照，只改一個條件後對照前後兩張。</li>
-    </ol>
-  </div>
-</section>
-</main>
+<div class="file"><h2>兩個距離、兩張畫面</h2>固定手距（例如 0.75 公尺），記下第一組。只改塔距再記第二組。重記第一組會重設第二組。<br><div class="pair"><div><b>初次畫面</b><img hidden id="shot0" alt="初次畫面的相機畫面"><p id="read0">等待設定 1</p></div><div><b>調整後畫面</b><img hidden id="shot1" alt="調整後畫面的相機畫面"><p id="read1">等待設定 2</p></div></div><a href="#lab">回相機調整 ↑</a></div>
+<div id="assessment" class="file"><p id="need">完成兩組設定後可進行拍攝、作品自評及後測。</p><form id="work" hidden novalidate autocomplete="off">
+<h2>拍一張，只改一項再重拍</h2><article class="mission" id="task1"><strong>2．拍第一張（約 2 分鐘）　<span id="status1"></span></strong><p><b>操作　</b>用手機拍一張「指尖碰塔頂」或「近處小物碰到遠處物件」的照片。桌上的紙偶、積木與水壺也可以當道具。把手機和兩個物件的位置記下來。</p><p><b>觀察　</b>用手機預覽找到想比較的接點。兩個輪廓看起來是分開、重疊，還是接觸？卡住時打開提示卡。</p></article><p>沒有手機或拍攝空間？選「用模擬畫面代替」。用設定 1 當初次畫面、設定 2 當調整後畫面。比較指尖和塔頂，清晰度看兩個輪廓。</p>找出指尖與塔頂，或紙偶與水壺的接點。記下手機和物件的位置，只改前景距離、後景距離或手機位置其中一項。比較同一處接點的空隙、重疊與清晰度。
+<label><input id="sim" type="checkbox"> 用模擬畫面代替</label>
+<article class="mission" id="task2"><strong>3．只改一項再拍（約 2 分鐘）　<span id="status2"></span></strong><p><b>操作　</b>選一項改動，例如前景物件的距離、後景物件的距離，或手機的位置。選了物件距離，就保持手機和另一個物件的位置。拍下第二張。</p><p><b>觀察　</b>先在預覽裡比接點、相對大小和清晰度。重拍後記下「我只改了＿＿」。</p></article><div id="photos">照片只在這個瀏覽器分頁顯示，重新整理後要重選。照片選用，不會傳送或存入網站紀錄。<div class="pair"><label>選擇初拍照片<input type="file" accept="image/*" id="photo0"><img id="pic0" alt="初拍預覽" hidden></label><label>選擇重拍照片<input type="file" accept="image/*" id="photo1"><img id="pic1" alt="重拍預覽" hidden></label></div></div><p role="status" id="photoMsg"></p><h3>觀察提示卡</h3><p>照需要從第 1 層往下看，每次挑一個問題。</p><details ><summary style="cursor:pointer;padding:12px">第 1 層・找接點</summary><p>兩個物件中，哪兩個邊緣是你想讓它們看起來接在一起的？</p></details><details hidden><summary style="cursor:pointer;padding:12px">第 2 層・看位置與輪廓</summary><p>放大那個接點，看是有空隙、重疊太多，還是其中一邊看不清楚。你想先比較哪一個位置條件？</p></details><details hidden><summary style="cursor:pointer;padding:12px">第 3 層・看另一個例子</summary><p>拍『玩具車跨上尺』時，可以先找車輪和尺邊的接點，讓尺留在原位，只改車的位置再拍，然後比兩張圖上的接點。回到你的作品，你要用哪個接點來比較？如果你也在拍玩具車和尺，改用紙偶碰模型樹的例子，看看紙偶的手和樹枝。</p></details><article class="mission" id="task3"><strong>4．並排比較（約 1 分鐘）　<span id="status3"></span></strong><p><b>操作　</b>把初拍和重拍並排看。可用相簿的拼貼功能，或在課堂用兩張畫面並排展示。</p><p><b>觀察　</b>用同一個接點比較兩張圖。填「我只改了＿＿。從初拍到重拍，＿＿的畫面大小＿＿，兩個接點＿＿。」</p></article><p>例句「我只改了塔的距離。從初拍到重拍，塔看起來變小，接點的空隙縮小了。」</p><label>我只改了<textarea placeholder="例如：塔離鏡頭的距離" id="n0" maxlength="400" required rows="2"></textarea></label><label>從初拍到重拍，哪個物件<textarea placeholder="例如：塔" id="n1" maxlength="400" required rows="2"></textarea></label><label>看起來有什麼變化<textarea placeholder="例如：在畫面裡變小" id="n2" maxlength="400" required rows="2"></textarea></label><label>接點的變化<textarea placeholder="例如：指尖更靠近塔頂" id="n3" maxlength="400" required rows="2"></textarea></label><h2>學習評量｜作品自評</h2>看調整後的畫面，三項各選 1–3 分。分數與後測分開。<fieldset><legend>對齊</legend><label><input type="radio" required name="g0" value="0"> 1 分　兩個邊緣明顯錯開或分離。</label><label><input type="radio" required name="g0" value="1"> 2 分　兩邊大致對上，仍有空隙或多餘重疊。</label><label><input type="radio" required name="g0" value="2"> 3 分　想接的兩個邊緣在圖中接合自然。</label></fieldset><fieldset><legend>清晰</legend><label><input type="radio" required name="g1" value="0"> 1 分　至少一個物件的重要輪廓難以辨認。</label><label><input type="radio" required name="g1" value="1"> 2 分　兩個物件都可辨認，接點有一側較模糊或被裁掉一部分。</label><label><input type="radio" required name="g1" value="2"> 3 分　兩個物件及接點都清楚，能辨認想營造的接觸效果。</label></fieldset><fieldset><legend>說明</legend><label><input type="radio" required name="g2" value="0"> 1 分　只描述成品，沒指出改了哪項條件。</label><label><input type="radio" required name="g2" value="1"> 2 分　指出改了哪一項，尚未指出畫面哪裡變了。</label><label><input type="radio" required name="g2" value="2"> 3 分　指出只改哪一項，並說出相對大小及接點各有哪些變化。沒有變化也可記下。</label></fieldset><p role="alert" id="err" tabindex="-1"></p><button id="grade" type="button" class="act">送出作品紀錄與自評，進入後測</button><p id="graded"></p><fieldset id="exam" hidden tabindex="-1"><legend>課程後測</legend>每題選一個答案，再選你有多確定。每題 1 分，信心度另列。送出後無法修改。<fieldset><legend>Q1．地圖上兩段比例尺看起來下方比較長，圖檔中兩段由端點量到端點都是 80 像素。哪個說法最合理？</legend><label><input type="radio" required name="Q1" value="0"> A．只要告訴觀察者是 80 像素，視覺差異就一定會消失。</label><label><input type="radio" required name="Q1" value="1"> B．下方比較長，因為目測比端點測量可信。</label><label><input type="radio" required name="Q1" value="2"> C．兩段的圖檔長度相同，周圍線索可能讓兩段看起來不同。</label><label><input type="radio" required name="Q1" value="3"> D．只要多數人覺得下方較長，就能推翻圖檔量測值。</label></fieldset><fieldset><legend>Q1 信心度</legend><div class="scale"><label><input type="radio" name="C1" value="0" aria-label="1 沒把握" required>1</label><label><input type="radio" name="C1" value="1" aria-label="2 不太有把握" required>2</label><label><input type="radio" name="C1" value="2" aria-label="3 一半把握" required>3</label><label><input type="radio" name="C1" value="3" aria-label="4 有把握" required>4</label><label><input type="radio" name="C1" value="4" aria-label="5 非常確定" required>5</label></div><div class="ends"><span>1 沒把握</span><span>5 非常確定</span></div></fieldset><fieldset><legend>Q2．小恩想知道箭翼變長會不會影響主線看起來多長。哪一套測法最能回答？</legend><label><input type="radio" required name="Q2" value="0"> A．改翼長，固定角度、A 線長和測法。</label><label><input type="radio" required name="Q2" value="1"> B．每種翼長都用不同角度。</label><label><input type="radio" required name="Q2" value="2"> C．改角度，翼長固定。</label><label><input type="radio" required name="Q2" value="3"> D．同時改翼長和 A 線長，以為差值會抵銷。</label></fieldset><fieldset><legend>Q2 信心度</legend><div class="scale"><label><input type="radio" name="C2" value="0" aria-label="1 沒把握" required>1</label><label><input type="radio" name="C2" value="1" aria-label="2 不太有把握" required>2</label><label><input type="radio" name="C2" value="2" aria-label="3 一半把握" required>3</label><label><input type="radio" name="C2" value="3" aria-label="4 有把握" required>4</label><label><input type="radio" name="C2" value="4" aria-label="5 非常確定" required>5</label></div><div class="ends"><span>1 沒把握</span><span>5 非常確定</span></div></fieldset><fieldset><legend>Q3．偏差是 B 相對 A 的長度差百分比。正值表示 B 調得較長，負值表示較短。測試資料中，甲的平均是 +3%，乙是 −8%。哪一項正確？</legend><label><input type="radio" required name="Q3" value="0"> A．甲的平均偏差較大，因為 +3 大於 −8。</label><label><input type="radio" required name="Q3" value="1"> B．乙的平均偏差離 0 較遠，方向是 B 平均調得較長。</label><label><input type="radio" required name="Q3" value="2"> C．甲、乙一正一負，所以偏差一樣大。</label><label><input type="radio" required name="Q3" value="3"> D．乙的平均偏差離 0 較遠，方向是 B 平均調得較短。</label></fieldset><fieldset><legend>Q3 信心度</legend><div class="scale"><label><input type="radio" name="C3" value="0" aria-label="1 沒把握" required>1</label><label><input type="radio" name="C3" value="1" aria-label="2 不太有把握" required>2</label><label><input type="radio" name="C3" value="2" aria-label="3 一半把握" required>3</label><label><input type="radio" name="C3" value="3" aria-label="4 有把握" required>4</label><label><input type="radio" name="C3" value="4" aria-label="5 非常確定" required>5</label></div><div class="ends"><span>1 沒把握</span><span>5 非常確定</span></div></fieldset><fieldset><legend>Q4．同一張海報的兩塊灰色標籤，RGB 色值完全相同。它們周圍一邊畫了暗牆和陰影，一邊畫了亮牆，兩塊看起來深淺不同。只拿掉標籤周圍的圖案後，哪個說法最合理？</legend><label><input type="radio" required name="Q4" value="0"> A．只要看起來變了，就表示標籤的色值也變了。</label><label><input type="radio" required name="Q4" value="1"> B．兩塊可能看起來更接近，標籤色值仍可維持原樣。</label><label><input type="radio" required name="Q4" value="2"> C．兩塊色值相同，所以周圍背景無法改變觀感。</label><label><input type="radio" required name="Q4" value="3"> D．只要看到深淺不同，就表示取色工具讀錯了。</label></fieldset><fieldset><legend>Q4 信心度</legend><div class="scale"><label><input type="radio" name="C4" value="0" aria-label="1 沒把握" required>1</label><label><input type="radio" name="C4" value="1" aria-label="2 不太有把握" required>2</label><label><input type="radio" name="C4" value="2" aria-label="3 一半把握" required>3</label><label><input type="radio" name="C4" value="3" aria-label="4 有把握" required>4</label><label><input type="radio" name="C4" value="4" aria-label="5 非常確定" required>5</label></div><div class="ends"><span>1 沒把握</span><span>5 非常確定</span></div></fieldset><fieldset><legend>Q5．兩座一樣高的模型塔朝向相同。手機位置和拍攝設定固定。要讓左塔在照片上比右塔大，可以怎麼做？</legend><label><input type="radio" required name="Q5" value="0"> A．把左塔放得比右塔遠。</label><label><input type="radio" required name="Q5" value="1"> B．把兩座放在同樣距離，因為它們實際同高。</label><label><input type="radio" required name="Q5" value="2"> C．把左塔放得比右塔近。</label><label><input type="radio" required name="Q5" value="3"> D．拍完後保留兩座塔，整體裁切並等比例放大。</label></fieldset><fieldset><legend>Q5 信心度</legend><div class="scale"><label><input type="radio" name="C5" value="0" aria-label="1 沒把握" required>1</label><label><input type="radio" name="C5" value="1" aria-label="2 不太有把握" required>2</label><label><input type="radio" name="C5" value="2" aria-label="3 一半把握" required>3</label><label><input type="radio" name="C5" value="3" aria-label="4 有把握" required>4</label><label><input type="radio" name="C5" value="4" aria-label="5 非常確定" required>5</label></div><div class="ends"><span>1 沒把握</span><span>5 非常確定</span></div></fieldset><p id="miss" tabindex="-1" role="alert"></p><button class="act" id="send">送出後測</button></fieldset></form></div><section class="file" hidden tabindex="-1" id="finish"><div id="results"></div><h2>結案了</h2>從線條、光影到距離，你已經動手調整過幾種畫面。下次遇到看來奇怪的長短、深淺或遠近，試著只換一項條件，再把前後放在一起看。<p><a href="../">回首頁 →</a></p></section><p id="store" role="status">送出的內容只存在這個瀏覽器。未送出的文字重整後會消失。</p><div style="text-align:center"><button class="act" id="reset">清除本單元紀錄</button></div></main>
 <footer>相機畫面與側面示意為程式即時繪製。<a href="../case2/">← 上一案：光影的陷阱</a>　<a href="../">回首頁</a></footer>
 
 <script>
@@ -243,7 +303,7 @@ footer a{color:inherit;font-weight:900}
     var diff=Math.round((tipY-tTop[1])*10)/10,ad=Math.abs(diff);
     $('hT').textContent=Math.round(baseY-topY)+' px';$('hH').textContent=Math.round(hs)+' px';
     var cl=function(v){return Math.max(0,Math.min(H,v));};
-    $('vT').textContent=Math.round(cl(baseY)-cl(topY))+' px';$('vH').textContent=Math.round(cl(hb.bottom)-cl(hb.top))+' px';
+    $('vT').textContent=Math.round(cl(baseY)-cl(topY))+' px';$('vH').textContent=Math.round(cl(hb.bottom)-cl(hb.top+1))+' px';
     var handOut=hb.top<0||hb.bottom>H||hb.left<0||hb.right>W;
     var ok=ad<=3;$('alignBox').classList.toggle('ok',ok);
     $('al').textContent=ad===0?'已對齊（差 0 px）':ok?'上下接近對齊（差 '+ad.toFixed(1)+' px）':(diff>0?'指尖比塔頂低 '+ad.toFixed(1)+' px':'指尖比塔頂高 '+ad.toFixed(1)+' px');
@@ -268,6 +328,132 @@ footer a{color:inherit;font-weight:900}
     s.fillStyle='#ffd23f';s.fillText('看塔頂的仰角 '+aTop.toFixed(2)+'°',80,46);
   }
   dT.addEventListener('input',draw);dH.addEventListener('input',draw);draw();
+const unit=4;
+
+const key='vp_u'+unit+'_record_v1',form=$('work'),all=q=>[...form.querySelectorAll(q)],notes=all('textarea'),msg=t=>$('store').textContent=t;
+let rec={v:1},bad=false;
+try{
+ let x=JSON.parse(localStorage.getItem(key)||'null');
+ if(x){
+ if(x.v!==1||!Array.isArray(x.notes)||x.notes.length!==notes.length||!x.notes.every(v=>typeof v==='string'))throw Error();
+ rec=x;
+ }
+}catch{bad=true;msg('無法讀取原紀錄，可繼續操作。')}
+function save(){try{localStorage.setItem(key,JSON.stringify(rec))}catch{msg('無法儲存，重整後會失去本次進度。');$('store').style.background='#86213c'}}
+$('reset').onclick=()=>{if(confirm('清除本單元紀錄及目前畫面？其他單元會保留。')){
+try{localStorage.removeItem(key)}catch{msg('瀏覽器不允許清除，請檢查儲存權限。');return}
+location.reload()}};
+rec.notes=notes.map((x,i)=>x.value=rec.notes?.[i]||'');
+
+function mark(i,done,current){
+ const el=$('task'+i);
+ el.toggleAttribute('aria-current',current);
+ if(current)el.setAttribute('aria-current','step');
+ $('status'+i).textContent=done?'✓ 已完成':current?'▶ 進行中':'○ 待完成';
+}
+function restore(k,v){const x=all('input[name="'+k+'"]').find(el=>el.value===String(v));if(x)x.checked=true;return !!x}
+function values(){return Object.fromEntries(new FormData(form))}
+function show(id){$(id).hidden=false;$(id).focus()}
+function submitNotes(){for(let x of notes){if(!x.value.trim()){x.value='';x.reportValidity();return false}}rec.notes=notes.map(x=>x.value.trim());return true}
+const [preText,pf,postText]=[[["兩條尺條旁邊擺了不同裝飾。小庭看見上面的比較長，量出兩條各 10 公分。哪個說法最合理？", ["上面比較長，因為一眼看到的最準。", "兩條實際等長，裝飾可能影響長度判斷。", "只要知道尺量的結果，兩條看起來就一定一樣。", "多找幾個人表決，就能決定哪條實際較長。"]], ["小庭想知道箭翼的張開角度會不會影響主線看起來多長。怎麼比較比較公平？", ["角度和翼長一起增加。", "只調翼長，每次用相同角度。", "每次換一條實際長度不同的 A 線，也換角度。", "只改角度，翼長、A 線長和測法都相同。"]], ["誤差是 B 相對 A 的長度差百分比；正值表示 B 調得較長，負值表示較短。測試資料中，甲平均 −9%，乙平均 +4%。怎麼讀？", ["甲的平均偏差離 0 較遠，平均方向是 B 調得較短。", "乙的平均偏差較大，因為正數比負數大。", "甲的平均偏差離 0 較遠，平均方向是 B 調得較長。", "甲、乙各有正負符號，所以偏差一樣大。"]], ["兩張卡片在同一張圖上，一張被畫在陰影中，看起來比較淺。取色結果顯示兩張卡片中央的 RGB 色值相同。什麼說法最合理？", ["被畫在陰影裡的卡片，檔案色值一定更低。", "只要色值相同，兩張看起來必定一樣。", "圖中陰影和周圍的明暗，會影響我們怎麼看兩張卡片。", "只要有人看到不同，取色器肯定故障。"]], ["山徑上兩根同高路標，距離相機不同，方向相同。用同一台固定相機拍一張照片，靠近相機的那根通常會怎樣？", ["在照片上較小，因為比較近。", "在照片上較大，因為比較近。", "在照片上一樣大，因為路標實際同高。", "保留兩根路標並等比例放大，兩根的高度比例就會改變。"]]], [["目測是感覺，請比較兩條尺條的端點量測。", "正確。兩條都量到 10 公分，周圍裝飾仍可能影響觀感。", "知道量測結果後，周圍裝飾還在。", "表決能整理大家的觀感。量長度要找兩端。"], ["同時改兩項，較難分出哪一項影響了觀感。", "這會比較不同翼長。題目問的是角度。", "參照線 A 也改了，難以分辨角度的影響。", "正確。只改角度，其他條件都保留。"], ["正確。甲離 0 有 9 個百分點，負值表示 B 平均較短。", "比偏差大小要看離 0 多遠。", "甲離 0 較遠。再核對負號代表的方向。", "正負表示方向，請比較 9 和 4。"], ["題目已取到兩張卡片的中央色值相同。", "同一種灰在不同的周圍線索下，仍可能看起來不同。", "正確。圖中的陰影和周圍對比可以改變明暗感。", "感到不同時，仍可取到相同的檔案色值。"], ["讓同一支筆靠近固定的鏡頭，看看畫面上的高度。", "正確。同高路標較靠近鏡頭時，通常占較多畫面。", "題目比較的是照片裡的高度。", "兩根路標一起等比例放大，高度比維持原樣。"]], [["A．只要告訴觀察者是 80 像素，視覺差異就一定會消失。", "知道圖檔長度以後，兩段周圍的視覺線索仍在。"], ["B．下方比較長，因為目測比端點測量可信。", "目測記下的是觀感。要比較圖檔長度，請看端點到端點的讀數。"], ["C．兩段的圖檔長度相同，周圍線索可能讓兩段看起來不同。", "正確。兩段都量到 80 像素，也可以看起來一長一短。"], ["D．只要多數人覺得下方較長，就能推翻圖檔量測值。", "多人的看法反映觀感。若要核對圖檔長度，還是要回到兩段的端點。"], ["A．改翼長，固定角度、A 線長和測法。", "正確。其他條件保持一樣，就能比較調整翼長前後的差異。"], ["B．每種翼長都用不同角度。", "翼長和角度一起變，差異可能來自其中任一項。"], ["C．改角度，翼長固定。", "這個做法查的是角度。題目要查翼長。"], ["D．同時改翼長和 A 線長，以為差值會抵銷。", "A 線是比較基準。就算把差換成百分比，兩個條件仍是同時在變。"], ["A．甲的平均偏差較大，因為 +3 大於 −8。", "比偏差大小時，請看兩個數各離 0 多遠。"], ["B．乙的平均偏差離 0 較遠，方向是 B 平均調得較長。", "乙的確離 0 較遠。再用題目給的定義讀負號。"], ["C．甲、乙一正一負，所以偏差一樣大。", "正負表示方向。離 0 的距離分別是 3 和 8 個百分點。"], ["D．乙的平均偏差離 0 較遠，方向是 B 平均調得較短。", "正確。乙離 0 有 8 個百分點，負值表示 B 平均調得較短。"], ["A．只要看起來變了，就表示標籤的色值也變了。", "只拿掉標籤外面的圖案，標籤中央的 RGB 色值可以維持原樣。"], ["B．兩塊可能看起來更接近，標籤色值仍可維持原樣。", "正確。只換周圍的圖案，兩塊的觀感可能改變，取色值可以一樣。"], ["C．兩塊色值相同，所以周圍背景無法改變觀感。", "同一種灰放在不同背景上，仍可能看起來一深一淺。"], ["D．只要看到深淺不同，就表示取色工具讀錯了。", "取色工具讀的是圖上的數字。可在兩塊中央再取色，並分開記下你看到的深淺。"], ["A．把左塔放得比右塔遠。", "試想左塔往遠處退，在畫面上會占得更多，還是更少？"], ["B．把兩座放在同樣距離，因為它們實際同高。", "同高又同距離時，兩座塔的畫面高度通常相近。"], ["C．把左塔放得比右塔近。", "正確。固定拍攝位置與設定，同高物件較近時通常占較多畫面。"], ["D．拍完後保留兩座塔，整體裁切並等比例放大。", "兩座塔一起按相同比例放大，它們的高度比維持原樣。"]]];
+
+const sim=$('sim'),pics=[$('pic0'),$('pic1')],inputs=[$('photo0'),$('photo1')];
+const valid=x=>Array.isArray(x)&&x.length===2&&x.every(Number.isInteger)&&x[0]>=100&&x[0]<=1000&&x[0]%5===0&&x[1]>=30&&x[1]<=80;
+let sets=Array.isArray(rec.sets)&&rec.sets.length<=2&&rec.sets.every(valid)?rec.sets:[];
+if(sets.length===2&&(sets[0][0]===sets[1][0]||sets[0][1]!==sets[1][1]))sets.pop();
+const current=()=>[+dT.value,+dH.value];
+function move(x){dT.value=x[0];dH.value=x[1];draw()}
+function progress(){
+ const pair=sets.length===2, filled=notes.map(el=>!!el.value.trim()), locked=$('grade').hidden;
+ const first=pair&&(sim.checked||!pics[0].hidden||filled[1]||locked);
+ const second=first&&filled[0]&&(sim.checked||!pics[1].hidden||filled[2]||locked);
+ const steps=[pair,first,second,second&&filled.every(Boolean)];
+ const i=steps.indexOf(false);
+ steps.forEach((ok,j)=>mark(j,ok,i===j));
+ $('track').textContent=i<0?'✓ 四步完成，往下做自評與後測。':(i+1)+'/4　'+['固定手距，記下兩組塔距。','比較初次畫面，找出接點。','只改一個條件，再看第二張。','比較兩張圖，寫下接點的變化。'][i]
+}
+notes.forEach(el=>el.addEventListener('input',progress));
+function render(){progress();
+ const old=current();
+ for(let i=0;i<2;i++){
+ let x=sets[i];$('shot'+i).hidden=!x;
+ if(!x)continue;
+ move(x);$('shot'+i).src=$('cam').toDataURL();
+ $('read'+i).textContent='塔 '+x[0]+' m，手 '+(x[1]/100).toFixed(2)+' m。估計高度（塔／手）'+$('hT').textContent+'／'+$('hH').textContent+'。可見 '+$('vT').textContent+'／'+$('vH').textContent+'。'+$('al').textContent+($('warn').hidden?'':'。部分裁切，請比估計高度。')
+ }
+ move(old);$('second').disabled=!sets.length;$('work').hidden=sets.length!==2;$('need').hidden=sets.length===2;rec.sets=sets;
+}
+[dT,dH].forEach(el=>el.addEventListener('input',()=>{
+ $('notice').textContent=(!$('warn').hidden?'物件有一部分在取景框外，請比估計投影高度。':'')+(sets.length?'已記的設定不會跟著滑桿改變。':'')
+}));
+if(sets.length)move(sets.at(-1));render();
+$('first').onclick=()=>{sets=[current()];$('read1').textContent='等待設定 2';render();save();$('notice').textContent='已記下設定 1。保持手的距離，再換一個塔的距離。'};
+$('second').onclick=()=>{
+ let [t,h]=current();
+ if(h!==sets[0][1])return $('notice').textContent='比較塔距時，請先把手調回設定 1 的距離。';
+ if(t===sets[0][0])return $('notice').textContent='請換一個塔的距離，再記錄設定 2。';
+ sets[1]=current();render();save();$('notice').textContent='已記下設定 2。比比兩組的投影高度和上下差距。'
+};
+function mode(){progress();$('photos').hidden=sim.checked;$('photoMsg').textContent=sim.checked?'用上方兩張模擬畫面比較指尖與塔頂。':pics.every(p=>!p.hidden)?'兩張已就緒，請比對同一個接點。':pics.some(p=>!p.hidden)?'可選另一張照片，或比較模擬畫面。':'可選初拍、重拍各一張，或直接比較上方兩圖。'}
+sim.onchange=mode;mode();
+inputs.forEach((el,i)=>{el.value='';el.onchange=()=>{
+ let img=pics[i],file=el.files[0];if(img.src)URL.revokeObjectURL(img.src);
+ img.hidden=true;img.removeAttribute('src');progress();mode();if(!file)return;
+ if(!/^image\/(jpeg|png|webp|gif|heic|heif)$/.test(file.type))return $('photoMsg').textContent='請選擇照片檔案。';
+ img.onload=()=>{img.hidden=false;progress();$('photoMsg').textContent=pics.every(p=>!p.hidden)?'兩張已就緒，請比對同一個接點。':'請選另一張照片。'};
+ img.onerror=()=>{$('photoMsg').textContent='無法顯示，請換用 JPG、PNG 或模擬畫面。'};
+ img.src=URL.createObjectURL(file)
+}});
+all('details').forEach((el,i,a)=>el.ontoggle=()=>{if(el.open&&a[i+1])a[i+1].hidden=false});
+const letters='ABCD',correct='CADBC',pk='BDACB';
+function reportPost(){
+ let pre=null;
+ try{let x=JSON.parse(localStorage.getItem('vp_u1_record_v2'));
+ if(x?.v===4&&Array.isArray(x.pre)&&x.pre.length===5){
+ let a=rec.post.map((_,i)=>x.pre.find(z=>z.id==='P'+(i+1)));
+ if(a.every(z=>typeof z?.choice==='string'&&/^[A-D]$/.test(z.choice)&&Number.isInteger(z.conf)&&z.conf>=1&&z.conf<=5))pre=a
+ }}catch{}
+ let score=(a,k)=>a.filter((z,i)=>z.choice===k[i]).length;
+ let out='<h2>後測已完成　'+score(rec.post,correct)+'／5</h2><p>'+(pre?'前測 '+score(pre,pk)+'／5。兩份題目情境不同，考查相同概念。按概念比較兩次的選項、正誤與信心度。打開各題看看回饋。':'在目前的瀏覽器找不到已送出的前測。仍可查看後測分數、信心度和逐題回饋。若你在其他裝置作答過，可另外打開那次的紀錄自行對照。')+'</p>';
+ function line(x,k){return x.choice+' '+(x.choice===k?'答對':'答錯')+' · 信心度 '+x.conf+(x.choice!==k&&x.conf>=4?'　有把握，值得再看':'')}
+ rec.post.forEach((x,i)=>{
+ let p=pre?.[i],j=p?letters.indexOf(p.choice):0;
+ out+='<details class="slip"><summary>Q'+(i+1)+' '+['觀感和量測','一次改一項','讀偏差','色值和背景','距離與畫面大小'][i]+'｜'+line(x,correct[i])+'</summary>'+
+ (p?'<p>前測 '+line(p,pk[i])+'，正解 '+pk[i]+'</p>'+preText[i][0]+preText[i][1][j]+'<p>'+pf[i][j]+'</p>':'')+
+ '<p>後測正解 '+correct[i]+'</p>'+postText.slice(i*4,i*4+4).map(([o,f],j)=>'<p>'+(letters[j]===x.choice?'你的選項・':'')+'<b>'+o+'</b><br>'+f+'</p>').join('')+'</details>'
+ });
+ if(rec.post.some((x,i)=>x.conf>=4&&x.choice!==correct[i]))out+='<p>有些題目選了 4 或 5，答案還可以再看一次。從題目的回饋找出你當時漏看的線索。</p>';
+ $('results').innerHTML=out;$('finish').hidden=false;$('send').hidden=true;$('exam').disabled=true
+}
+function lock(){
+ $('notice').textContent='設定已保留，仍可拖動滑桿比較。';
+ $('err').textContent='';
+ $('graded').setAttribute('role','status');
+ $('work').querySelectorAll('textarea,input[type=radio],input[type=checkbox]').forEach(x=>{if(!$('exam').contains(x))x.disabled=true});
+ $('first').disabled=$('second').disabled=true;$('grade').hidden=true;progress();$('exam').hidden=false;
+ $('graded').textContent='三項自評已填寫。對齊、清晰、說明各為 '+rec.grades.join('、')+' 分。'+(rec.sim?'使用模擬畫面。':'選用照片未儲存，可重新選取。')
+}
+$('grade').onclick=()=>{
+ 
+ let v=values(),g=[0,1,2].map(i=>Number(v['g'+i])+1);
+ if(!submitNotes())return;$("err").textContent="";
+ if(sets.length!==2)return;if(!g.every(Boolean))return showError('請填完三項自評。');
+ rec.grades=g;rec.sim=sim.checked||pics.every(img=>img.hidden);sim.checked=rec.sim;mode();save();lock();show('exam')
+};
+function showError(t){$('err').textContent=t;show('err')}
+form.onsubmit=e=>{
+ e.preventDefault();if($('exam').hidden||$('exam').disabled)return;
+ let v=values(),missing=[];
+ let post=Array.from({length:5},(_,i)=>{let id='Q'+(i+1),choice=letters[v[id]],conf=Number(v['C'+(i+1)])+1;
+ if(!choice)missing.push(id+' 答案');if(!conf)missing.push(id+' 信心度');return {id,choice,conf}});
+ if(missing.length){$('miss').textContent='請填完 '+missing.join('、');show('miss');return}
+ $('miss').textContent='';rec.post=post;save();reportPost();show('finish')
+};
+if(sets.length===2&&rec.notes.every(Boolean)&&Array.isArray(rec.grades)&&rec.grades.length===3&&rec.grades.every((g,i)=>Number.isInteger(g)&&restore('g'+i,g-1))){
+ sim.checked=rec.sim===true;mode();lock();
+ if(Array.isArray(rec.post)&&rec.post.length===5&&rec.post.every((x,i)=>typeof x?.choice==='string'&&x.choice.length===1&&Number.isInteger(x.conf)&&restore('Q'+(i+1),letters.indexOf(x.choice))&&restore('C'+(i+1),x.conf-1)))reportPost()
+}
+
 })();
 </script>
 </body>
