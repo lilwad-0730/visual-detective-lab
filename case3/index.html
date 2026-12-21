@@ -123,6 +123,7 @@ footer a{color:inherit;font-weight:900}
 #response{margin-top:12px}
 #track{font-size:16px;padding:6px 10px;margin:8px 0}
 #notice:empty{display:none}
+.rec{padding:6px 0}.rec .act{margin:10px 8px 0 0}.rec #notice{margin:14px 0 0}
 .try button.act:disabled{opacity:.65;cursor:default}
 .try .act{font-size:16px}
 .file .scale{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:6px}
@@ -239,8 +240,8 @@ footer a{color:inherit;font-weight:900}
       </div>
       <div class="side">
         <div class="ctrl"><label for="dT">塔離鏡頭<b id="dTv">250 公尺</b></label><input id="dT" type="range" min="100" max="1000" step="5" value="250"></div>
-        <div class="ctrl"><label for="dH">手離鏡頭<b id="dHv">0.50 公尺</b></label><input id="dH" type="range" min="30" max="80" step="1" value="50"></div>
-        <div><small id="retake">重記設定 1 會清除設定 2。</small><br><button type="button" class="act" id="first" aria-describedby="retake">記錄設定 1</button> <button type="button" class="act" id="second">記錄設定 2</button><p id="notice" role="status"></p></div><div class="reads" aria-live="polite">
+        <div class="ctrl"><label for="dH">手離鏡頭<b id="dHv">0.75 公尺</b></label><input id="dH" type="range" min="30" max="80" step="1" value="75"></div>
+        <div class="rec"><small id="retake">重記設定 1 會清除設定 2。</small><br><button type="button" class="act" id="first" aria-describedby="retake">記錄設定 1</button> <button type="button" class="act" id="second">記錄設定 2</button><p id="notice" role="status"></p></div><div class="reads" aria-live="polite">
           <div><small>塔的估計投影高度</small><b id="hT">–</b></div>
           <div><small>手的估計投影高度</small><b id="hH">–</b></div>
           <div><small>塔在取景框裡看得到的高度</small><b id="vT">–</b></div>
@@ -277,6 +278,31 @@ footer a{color:inherit;font-weight:900}
   var W=600,H=360,c=fit($('cam'),W,H),SW=600,SH=150,s=fit($('sideV'),SW,SH);
   var F=600,Y0=200,CAM=1.5,TH=50,TW=7,TIP=0.05,HAND=0.18;
   var dT=$('dT'),dH=$('dH');
+  /* 畫手：x、y 是指尖接點，u 是整隻手的高度，open 是兩指各往外張開的距離。回傳圖形的實際邊界（含線寬） */
+  function hand(x,y,u,open){
+    var o=open/u,L=Math.max(1.4,u*.012),SK='#f3c9a8',LN='#7a4a2e',b={top:y,bottom:y,left:x,right:x};
+    function P(p){return [x+p[0]*u,y+p[1]*u];}
+    function ext(p,r){b.top=Math.min(b.top,p[1]-r);b.left=Math.min(b.left,p[0]-r);b.right=Math.max(b.right,p[0]+r);}
+    function path(pts){var q=pts.map(P);c.beginPath();c.moveTo(q[0][0],q[0][1]);for(var i=1;i<q.length-1;i++){var e=i===q.length-2?q[i+1]:[(q[i][0]+q[i+1][0])/2,(q[i][1]+q[i+1][1])/2];c.quadraticCurveTo(q[i][0],q[i][1],e[0],e[1]);}}
+    function limb(pts,w){pts.forEach(function(p){ext(P(p),w*u/2);});return function(line){path(pts);c.lineCap='round';c.lineJoin='round';c.strokeStyle=line?LN:SK;c.lineWidth=w*u-(line?0:2*L);c.stroke();};}
+    function blob(pts){pts.forEach(function(p){ext(P(p),0);});return function(line){var q=pts.map(P),n=q.length;c.beginPath();c.moveTo((q[n-1][0]+q[0][0])/2,(q[n-1][1]+q[0][1])/2);for(var i=0;i<n;i++){var t=q[(i+1)%n];c.quadraticCurveTo(q[i][0],q[i][1],(q[i][0]+t[0])/2,(q[i][1]+t[1])/2);}c.closePath();if(line){c.lineJoin='round';c.strokeStyle=LN;c.lineWidth=2*L;c.stroke();}else{c.fillStyle=SK;c.fill();}};}
+    function group(g){g.forEach(function(f){f(true);});g.forEach(function(f){f(false);});}
+    function mark(pts,w,col){path(pts);c.lineCap='round';c.strokeStyle=col||LN;c.lineWidth=w||L;c.stroke();}
+    /* 後面三指：由遠到近 */
+    group([limb([[.42,-.62],[.25,-.52],[.21,-.40],[.30,-.36]],.115)]);
+    group([limb([[.34,-.68],[.09,-.52],[.08,-.33],[.20,-.27]],.12)]);
+    /* 拇指在後、手掌與食指在前 */
+    group([limb([[.052+o,-.0575],[.13+o,-.20],[.27,-.33],[.42,-.50]],.115)]);
+    group([blob([[.16,-.62],[.20,-.78],[.42,-.92],[.66,-.92],[.76,-.70],[.60,-.52],[.42,-.42],[.26,-.46]]),
+           limb([[-.052-o,-.0575],[-.14-o,-.24],[-.10,-.52],[.12,-.68],[.32,-.74]],.115)]);
+    /* 指甲、關節、虎口 */
+    c.save();c.globalAlpha=.55;mark([[-.135-o*.7,-.30],[-.105-o*.7,-.315],[-.075-o*.7,-.305]]);mark([[.27,-.52],[.33,-.50],[.38,-.44]]);c.restore();
+    mark([[-.068-o,-.055],[-.080-o,-.080],[-.085-o,-.105]],u*.038,'#fbe6d6');
+    /* 袖口 */
+    var cuff=[[.53,-.95],[.70,-.99],[.98,-.76],[.76,-.57]].map(P);cuff.forEach(function(p){ext(p,L/2);});
+    c.beginPath();cuff.forEach(function(p,i){c[i?'lineTo':'moveTo'](p[0],p[1]);});c.closePath();c.fillStyle='#ff5c8a';c.strokeStyle='#0e1320';c.lineJoin='round';c.lineWidth=L;c.fill();c.stroke();
+    return b;
+  }
   function draw(){
     var d=+dT.value,h=(+dH.value)/100,cx=W/2;
     $('dTv').textContent=d+' 公尺';$('dHv').textContent=h.toFixed(2)+' 公尺';
@@ -286,25 +312,23 @@ footer a{color:inherit;font-weight:900}
     var gr=c.createLinearGradient(0,Y0,0,H);gr.addColorStop(0,'#b9dca6');gr.addColorStop(1,'#6fae64');c.fillStyle=gr;c.fillRect(0,Y0,W,H-Y0);
     /* 塔：直立在畫面正中（v2.1 拿掉 4° 傾斜，圖形端點、仰角與差距用同一套投影：畫面 y＝Y0－F×高度÷距離） */
     c.save();c.translate(cx,baseY);
-    c.fillStyle='#f2efe6';c.strokeStyle='#0e1320';c.lineWidth=Math.max(1,tw*.06);c.fillRect(-tw/2,topY-baseY,tw,baseY-topY);c.strokeRect(-tw/2,topY-baseY,tw,baseY-topY);
-    c.lineWidth=Math.max(.6,tw*.03);for(var k=1;k<7;k++){var yy=(topY-baseY)*k/7;c.beginPath();c.moveTo(-tw/2,yy);c.lineTo(tw/2,yy);c.stroke();}
+    var bh=baseY-topY,lw=Math.max(1,tw*.05),wall=c.createLinearGradient(-tw/2,0,tw/2,0);wall.addColorStop(0,'#fbf8ef');wall.addColorStop(.62,'#ebe5d6');wall.addColorStop(1,'#c3bba8');
+    c.fillStyle=wall;c.fillRect(-tw/2,-bh,tw,bh);
+    c.fillStyle='#4d6a8c';for(var k=0;k<12;k++)for(var j=0;j<3;j++)c.fillRect(-tw/2+tw*(.14+j*.27),-bh+bh*(.05+k*.075),tw*.18,bh*.042);
+    c.fillStyle='#8a7f6a';c.fillRect(-tw/2,-bh,tw,bh*.022);
+    c.strokeStyle='#0e1320';c.lineWidth=lw;c.strokeRect(-tw/2+lw/2,-bh+lw/2,tw-lw,bh-lw);
     c.restore();
     var tTop=[cx,topY];
-    /* 手：從右上方伸進來，指尖在 tipY 夾住塔頂。v2.2：整隻手畫在「指尖往上 hs」的範圍內，
-       圖形高度＝估計投影高度；手指 0.55 hs、手掌半徑 0.25 hs */
-    var hx=tTop[0],gap=Math.max(tw*.6,4),dx=hs*.3,dy=hs*.55,pr=hs*.25,pcx=hx+dx+fw,pcy=tipY-hs+pr;
-    [[hx-gap/2-fw/2,0],[hx+gap/2+fw/2,fw*.9]].forEach(function(t){
-      c.lineCap='round';c.strokeStyle='#7a4a2e';c.lineWidth=fw+4;c.beginPath();c.moveTo(t[0],tipY-fw/2-2);c.lineTo(t[0]+dx+t[1],tipY-fw/2-2-dy);c.stroke();
-      c.strokeStyle='#f3c9a8';c.lineWidth=fw;c.stroke();});
-    c.fillStyle='#f3c9a8';c.strokeStyle='#7a4a2e';c.lineWidth=2;c.beginPath();c.arc(pcx,pcy,pr,0,7);c.fill();c.stroke();
-    /* 手圖形的實際邊界（含線寬與圓頭）：上＝手掌頂，下＝指尖圓頭底（剛好在 tipY），左＝左指，右＝手掌右緣 */
-    var hb={top:pcy-pr-1,bottom:tipY,left:hx-gap/2-fw-2,right:Math.max(pcx+pr+1,hx+gap/2+fw/2+dx+fw*.9+fw/2+2)};
+    /* 手（v2.7 重畫）：從右上方伸進來，拇指和食指捏住塔頂，其餘三指彎著，手腕接袖口。
+       座標以整隻手的高度為 1，最下緣在 0、最上緣在 -1，所以圖形高度＝估計投影高度 hs。
+       兩指的接點（tipY）在最下緣往上 0.07 hs：對齊時塔頂剛好夾在兩指之間 */
+    var hx=tTop[0],low=tipY+hs*.07,hb=hand(hx,low,hs,Math.min(hs*.1,tw/2));
     /* 讀數 */
     var diff=Math.round((tipY-tTop[1])*10)/10,ad=Math.abs(diff);
     $('hT').textContent=Math.round(baseY-topY)+' px';$('hH').textContent=Math.round(hs)+' px';
     var cl=function(v){return Math.max(0,Math.min(H,v));};
-    $('vT').textContent=Math.round(cl(baseY)-cl(topY))+' px';$('vH').textContent=Math.round(cl(hb.bottom)-cl(hb.top+1))+' px';
-    var handOut=hb.top<0||hb.bottom>H||hb.left<0||hb.right>W;
+    $('vT').textContent=Math.round(cl(baseY)-cl(topY))+' px';$('vH').textContent=Math.round(cl(low)-cl(low-hs))+' px';
+    var handOut=low-hs<-.5||hb.bottom>H||hb.left<0||hb.right>W;
     var ok=ad<=3;$('alignBox').classList.toggle('ok',ok);
     $('al').textContent=ad===0?'已對齊（差 0 px）':ok?'上下接近對齊（差 '+ad.toFixed(1)+' px）':(diff>0?'指尖比塔頂低 '+ad.toFixed(1)+' px':'指尖比塔頂高 '+ad.toFixed(1)+' px');
     var w=[];if(topY<0)w.push('塔頂超出取景框');if(handOut)w.push('手的部分超出取景框');
